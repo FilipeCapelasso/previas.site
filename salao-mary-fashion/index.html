@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salão Mary Fashion (prévia de site)</title><meta name="description" content="Prévia de site criada para Salão Mary Fashion, em Rio Branco, AC. Ainda não é o site oficial.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c5b2ff">
+<meta property="og:title" content="Salão Mary Fashion: prévia do site"><meta property="og:description" content="Escolha a cor, marque o dia e venha se cuidar."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://previassite.vercel.app/salao-mary-fashion"><meta property="og:image" content="https://previassite.vercel.app/salao-mary-fashion/capa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c5b2ff%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-size%3D%2240%22%20font-weight%3D%22800%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%232a1259%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Outfit:wght@400;500;600;700&display=swap">
+<style>/* Núcleo comum das prévias: estrutura, acessibilidade e movimento. Cor, letra e protagonista ficam em cada marca. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip;
+ --chega:cubic-bezier(.16,.9,.22,1);--parte:cubic-bezier(.6,.02,.9,.5);--mola:cubic-bezier(.3,1.5,.5,1)}
+h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h2{font:var(--peso,700) clamp(32px,4.6vw,62px)/1.04 var(--titulo);letter-spacing:var(--aperto,-.02em);text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--foco,var(--tinta));outline-offset:3px;border-radius:6px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.pula{position:absolute;left:-999px}.pula:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:12px}
+.fita{background:var(--fita,#000);color:var(--fita-t,#fff);font-size:14px;line-height:1.35;text-align:center;padding:9px 16px}
+.topo{position:sticky;top:0;z-index:20;background:var(--topo,var(--fundo));color:var(--topo-t,var(--tinta))}
+.topo .w{display:flex;align-items:center;gap:26px;height:68px}
+.topo strong{font:var(--peso,700) 21px/1 var(--titulo);margin-right:auto;white-space:nowrap}
+.topo nav a{text-decoration:none;padding:12px 0;margin-left:24px;font-weight:600}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:var(--raio,12px);background:var(--bt);color:var(--bt-t);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;transition:filter .18s,scale .18s}
+.bt:hover{filter:brightness(1.1)}.bt:active{scale:.97}
+.bt.leve{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.topo .bt{min-height:44px;padding:8px 18px;font-size:15.5px}
+/* palco */
+.palco{position:relative;isolation:isolate;overflow:clip;background:var(--palco,var(--fundo));color:var(--palco-t,var(--tinta))}
+.palco h1{font:var(--peso,700) 100px/.86 var(--titulo);letter-spacing:var(--aperto,-.02em);white-space:nowrap;user-select:none}
+.palco h1 span{display:block;width:max-content;overflow:clip;overflow-clip-margin:.06em;padding:.14em .03em .06em 0}
+.palco h1 i{display:inline-block;font-style:normal;animation:sobe .7s var(--chega) calc(var(--n)*28ms + .15s) both}
+@keyframes sobe{from{transform:translateY(125%)}}
+.frase{font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:30ch;font-weight:600;text-wrap:pretty}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nota{font-size:15px;margin-top:16px;opacity:.88}
+/* escolhas: vira mensagem pronta no WhatsApp */
+.monta{padding:clamp(64px,8vw,120px) 0}
+.monta .gr{display:grid;gap:clamp(28px,5vw,80px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:clamp(26px,3.4vw,48px)}
+.monta.so .gr{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.monta .arte{position:sticky;top:96px}
+.monta h2+p{margin-top:14px;max-width:56ch;font-size:18px}
+.gp+.gp{margin-top:26px}.gp legend{font-weight:700;font-size:19px;margin-bottom:12px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops label{position:relative;display:block;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:block;padding:12px 18px;min-height:48px;border-radius:var(--raio,12px);background:var(--op,#0000000d);color:var(--op-t,inherit);font-weight:600;line-height:1.5;transition:background-color .18s,color .18s,scale .18s}
+.ops input:checked+span{background:var(--sel);color:var(--sel-t)}.ops label:active span{scale:.96}
+.ops input:focus-visible+span{outline:3px solid var(--foco,var(--tinta));outline-offset:3px}
+@media(hover:hover){.ops label:hover span{box-shadow:inset 0 0 0 2px var(--sel)}}
+.rec{margin-top:30px;padding:22px;border-radius:calc(var(--raio,12px) + 6px);background:var(--rec,#0000000d);color:var(--rec-t,inherit)}
+.rec b{display:block;margin-bottom:6px}.rec p{white-space:pre-line;min-height:3.1em}.rec .bt{margin-top:16px;width:100%}
+.ex{font-size:14.5px;margin-top:18px;opacity:.85}
+/* passos: a linha se desenha com a rolagem */
+.passos{padding:clamp(56px,7vw,104px) 0;background:var(--passos,transparent);color:var(--passos-t,inherit)}
+.passos ol{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(30px,4vw,56px);padding-top:34px}
+.passos ol:before,.passos ol:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:9px;background:currentColor;opacity:.18}
+.passos ol:after{opacity:1;background:var(--linha,currentColor);transform-origin:0 50%}
+.passos h3{font:var(--peso,700) clamp(21px,2vw,27px)/1.15 var(--titulo)}.passos li p{margin-top:8px;max-width:34ch}
+@supports(animation-timeline:view()){.passos ol:after{animation:risca linear both;animation-timeline:view();animation-range:entry 10% cover 48%}}
+@keyframes risca{from{transform:scaleX(0)}}
+/* onde fica */
+.onde{padding:clamp(60px,7vw,110px) 0;background:var(--onde,transparent);color:var(--onde-t,inherit)}
+.onde .w{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,90px);align-items:end}
+.onde address{font-style:normal;font-size:clamp(20px,2.1vw,28px);line-height:1.35;margin-top:18px;font-weight:500}
+.onde dl{margin:0;display:grid;gap:14px}.onde dt{font-weight:700}.onde dd{margin:2px 0 0}
+.fim{background:var(--fim,#000);color:var(--fim-t,#fff);padding:46px 0 52px;font-size:16px}
+.fim .w{display:grid;grid-template-columns:1fr 1.3fr;gap:26px 60px}.fim strong{font:var(--peso,700) 30px/1.1 var(--titulo)}.fim ul{margin-top:8px;display:grid;gap:6px;padding-left:18px;list-style:disc}
+.barra{display:none}
+@media(max-width:860px){
+ body{padding-bottom:76px}.topo nav,.topo .bt{display:none}.topo .w{height:58px}
+ .monta .gr,.monta.so .gr,.onde .w,.fim .w{grid-template-columns:minmax(0,1fr)}
+ .monta .arte{position:static}
+ .passos ol{grid-template-columns:1fr;padding:0 0 0 28px;gap:28px}
+ .passos ol:before,.passos ol:after{right:auto;bottom:0;height:auto;width:5px;transform-origin:50% 0}@keyframes risca{from{transform:scaleY(0)}}
+ .acoes .bt{flex:1 1 100%}
+ .barra{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--topo,var(--fundo));box-shadow:0 -1px 0 #0002;translate:0 110%;transition:translate .35s var(--chega)}
+ .barra.on{translate:0 0}.barra .bt{flex:1;min-height:50px;padding:8px 12px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{--fundo:#fff;--tinta:#2a1259;--titulo:"Abril Fatface",serif;--texto:Outfit,sans-serif;--peso:400;--aperto:-.025em;--bt:#2a1259;--bt-t:#fff;--palco:#c5b2ff;--topo:#c5b2ff;--fita:#2a1259;--sel:#2a1259;--sel-t:#fff;--op:#f0ebff;--raio:16px;--rec:#ffe9a8;--passos:#d3122f;--passos-t:#fff;--linha:#ffd3dc;--fim:#2a1259;--foco:#2a1259}
+.passos,.fim{--foco:#fff}
+.cena{position:relative;height:clamp(580px,calc(100svh - 106px),800px);display:flex;flex-direction:column;justify-content:space-between;padding:14px 0 44px}
+.palco h1{line-height:.8}.palco h1 span{overflow:visible}.palco h1 span:last-child{margin-top:-.14em}.un{display:block;overflow:visible}#u1{position:absolute;right:-5%;bottom:0;width:min(52%,88vh);z-index:-1}
+.un .ti{clip-path:inset(0 0 0 0);animation:pinta .3s cubic-bezier(.4,0,.3,1) calc(var(--k)*.24s + .5s) both}#u2 .ti{animation-delay:calc(var(--k)*.16s)}@keyframes pinta{from{clip-path:inset(0 0 100% 0)}}
+#u1 .pin{animation:pincel 1.35s linear .48s both}@keyframes pincel{0%{transform:translate(82px,40px)}8.8%{transform:translate(82px,262px)}17.6%{transform:translate(216px,-6px)}26%{transform:translate(216px,216px)}35%{transform:translate(350px,-28px)}44%{transform:translate(350px,194px)}53%{transform:translate(484px,-6px)}62%{transform:translate(484px,216px)}71%{transform:translate(618px,40px)}80%{transform:translate(618px,262px)}100%{transform:translate(690px,-120px) rotate(24deg)}}
+.pin{transform:translate(690px,-120px) rotate(24deg)}#u2 .pin{display:none}
+.pe{max-width:360px}.nota{font-weight:500}
+.mesa{background:#c5b2ff;border-radius:26px;padding:12% 7% 0;overflow:clip}
+@media(max-width:860px){.cena{height:auto;min-height:calc(100svh - 96px);padding:10px 0 24px;justify-content:flex-start}.palco h1{line-height:.84}#u1{position:relative;right:auto;width:108%;margin:auto -4% 0;overflow:hidden;aspect-ratio:700/440;height:auto}.pe{max-width:none;background:#c5b2ff;padding-top:16px;margin-top:0;position:relative;z-index:1}.frase{font-size:20px}.acoes{margin-top:14px}.acoes .bt.leve{display:none}}</style></head><body>
+<a class="pula" href="#monta">Ir para o conteúdo</a>
+<div class="fita">Prévia criada para apresentação. Ainda não é o site oficial de Salão Mary Fashion.</div>
+<header class="topo"><div class="w"><strong>Mary Fashion</strong><nav aria-label="Seções"><a href="#monta">Agendar</a><a href="#passos">Como funciona</a><a href="#onde">Onde fica</a></nav><a class="bt" href="#monta">Escolher minha cor</a></div></header>
+<main>
+<section class="palco"><div class="w cena"><h1 aria-label="Salão Mary Fashion" data-larg="0.52"><span aria-hidden="true"><i style="--n:0">M</i><i style="--n:1">a</i><i style="--n:2">r</i><i style="--n:3">y</i></span><span aria-hidden="true"><i style="--n:4">F</i><i style="--n:5">a</i><i style="--n:6">s</i><i style="--n:7">h</i><i style="--n:8">i</i><i style="--n:9">o</i><i style="--n:10">n</i></span></h1><svg class="un" id="u1" viewBox="0 0 700 470" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><div class="pe"><p class="frase">Escolha a cor, marque o dia e venha se cuidar.</p><div class="acoes"><a class="bt" href="#monta">Escolher minha cor</a><a class="bt leve" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%A3o%20Mary%20Fashion%2C%20Rua%20S%C3%A3o%20Raimundo%20(Rua%20%C3%81guia)%2C%2065%2C%201%C2%AA%20rua%20%C3%A0%20direita%20ap%C3%B3s%20o%20residencial%20Villa%20Bella%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Ver no mapa</a></div><p class="nota">Nota 4,9 no Google em dezembro de 2026</p></div></div></section>
+<section class="monta" id="monta"><div class="w"><h2>Que cor combina com você hoje?</h2><p>Veja a cor e o formato antes de vir. O pedido já chega com tudo anotado.</p>
+<form class="gr" id="monta-form"><div class="arte"><div class="mesa"><svg class="un" id="u2" viewBox="0 0 700 470" role="img" aria-label="Ilustração das unhas na cor e formato escolhidos"></svg></div></div><div><fieldset class="gp" data-id="cor" data-rot="Cor"><legend>Cor</legend><div class="ops"><label><input type="radio" name="cor" value="Vermelho" checked><span>Vermelho</span></label><label><input type="radio" name="cor" value="Rosa"><span>Rosa</span></label><label><input type="radio" name="cor" value="Vinho"><span>Vinho</span></label><label><input type="radio" name="cor" value="Nude"><span>Nude</span></label><label><input type="radio" name="cor" value="Azul"><span>Azul</span></label></div></fieldset><fieldset class="gp" data-id="for" data-rot="Formato"><legend>Formato</legend><div class="ops"><label><input type="radio" name="for" value="Redonda" checked><span>Redonda</span></label><label><input type="radio" name="for" value="Quadrada"><span>Quadrada</span></label><label><input type="radio" name="for" value="Amendoada"><span>Amendoada</span></label></div></fieldset><fieldset class="gp" data-id="serv" data-rot="Serviço"><legend>Serviço</legend><div class="ops"><label><input type="checkbox" name="serv" value="Manicure" checked><span>Manicure</span></label><label><input type="checkbox" name="serv" value="Pedicure"><span>Pedicure</span></label><label><input type="checkbox" name="serv" value="Cabelo"><span>Cabelo</span></label><label><input type="checkbox" name="serv" value="Sobrancelha"><span>Sobrancelha</span></label></div></fieldset><fieldset class="gp" data-id="dia" data-rot="Dia"><legend>Dia</legend><div class="ops" data-dias="0,1"></div></fieldset><div class="rec" aria-live="polite"><b>Seu horário</b><p id="rec-t"></p><a class="bt" id="rec-b" href="#" target="_blank" rel="noopener">Marcar pelo WhatsApp</a></div><p class="ex">Serviços e cores de exemplo. A lista e os preços do salão entram no lugar.</p></div></form></div></section>
+<section class="passos" id="passos"><div class="w"><h2>Chegue com tudo escolhido</h2><ol><li><h3>Escolha a cor</h3><p>Veja nas unhas da tela antes de decidir.</p></li><li><h3>Marque o dia</h3><p>O salão confirma a hora no WhatsApp.</p></li><li><h3>Relaxe</h3><p>Quando você chegar, a equipe já sabe o que fazer.</p></li></ol></div></section>
+<section class="onde" id="onde"><div class="w"><div><h2>Onde fica</h2><address>Rua São Raimundo (Rua Águia), 65<br>1ª rua à direita após o residencial Villa Bella<br>Rio Branco, AC</address><div class="acoes" data-x><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%A3o%20Mary%20Fashion%2C%20Rua%20S%C3%A3o%20Raimundo%20(Rua%20%C3%81guia)%2C%2065%2C%201%C2%AA%20rua%20%C3%A0%20direita%20ap%C3%B3s%20o%20residencial%20Villa%20Bella%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Abrir rota</a></div></div>
+<dl><div><dt>WhatsApp</dt><dd>(68) 99964-4698</dd></div><div><dt>Horários</dt><dd>Os horários confirmados pela empresa entram aqui.</dd></div></dl></div></section>
+</main>
+<footer class="fim"><div class="w"><div><strong>Salão Mary Fashion</strong><p>Rio Branco, Acre</p></div><div><p><b>Para este site ficar pronto, faltam os seus materiais:</b></p><ul><li>fotos dos trabalhos do salão</li><li>serviços e preços</li><li>equipe e horários</li></ul></div></div></footer>
+<div class="barra"><a class="bt" href="#monta">Escolher minha cor</a></div>
+<script>const LOJA={"zap":"5568999644698","abre":"Olá! Quero marcar um horário:"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* nome gigante: cada linha ocupa a largura disponível */
+const h1=$('.palco h1');
+function mede(){if(!h1||h1.dataset.livre)return;const cel=innerWidth<=860,L=h1.parentElement.clientWidth*(cel?+h1.dataset.cel||1:+h1.dataset.larg||1);h1.style.fontSize='100px';const m=Math.max(...$$('span',h1).map(s=>s.offsetWidth));h1.style.fontSize=Math.min(cel?999:+h1.dataset.max||400,100*L/m)+'px'}
+mede();addEventListener('resize',mede);document.fonts&&document.fonts.ready.then(()=>{mede();dispatchEvent(new Event('fontes'))});
+/* escolhas -> mensagem */
+const F=$('#monta-form');
+const escolhas=()=>{const o={};$$('fieldset',F).forEach(f=>o[f.dataset.id]=$$('input:checked',f).map(i=>i.value));return o};
+function dias(){$$('[data-dias]',F).forEach(b=>{const fecha=(b.dataset.dias||'').split(',').filter(Boolean).map(Number);let d=new Date(),h='';for(let n=0;n<5;){d.setDate(d.getDate()+1);if(fecha.includes(d.getDay())||['25/12','01/01'].includes(d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})))continue;const t=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}).replace('-feira','');h+=`<label><input type="radio" name="dia" value="${t}" ${n?'':'checked'}><span>${t[0].toUpperCase()+t.slice(1)}</span></label>`;n++}b.innerHTML=h})}
+function monta(){const o=escolhas();const linhas=$$('fieldset',F).filter(f=>o[f.dataset.id].length).map(f=>f.dataset.rot+': '+o[f.dataset.id].join(', '));
+ $('#rec-t').textContent=linhas.join('\n');
+ $('#rec-b').href='https://wa.me/'+LOJA.zap+'?text='+encodeURIComponent('(Teste pela prévia do site)\n'+LOJA.abre+'\n'+linhas.join('\n'));
+ dispatchEvent(new CustomEvent('escolha',{detail:o}))}
+dias();F.addEventListener('change',monta);F.addEventListener('submit',e=>e.preventDefault());
+/* barra do celular some no topo e enquanto a pessoa está escolhendo */
+const ba=$('.barra'),ve={};for(const s of ['.palco','#monta-form'])new IntersectionObserver(e=>{ve[s]=e[e.length-1].isIntersecting;ba.classList.toggle('on',!ve['.palco']&&!ve['#monta-form'])}).observe($(s));
+
+const CO={Vermelho:['#d3122f','#ff6d7f'],Rosa:['#f2559b','#ffb0d3'],Vinho:['#6d0f2d','#b2476a'],Nude:['#d9a08a','#f5cfc0'],Azul:['#1b4fc4','#7ea4ff']},SH={Redonda:'M4 190V72Q4 0 52 0t48 72v118Q52 208 4 190z',Quadrada:'M4 190V20Q4 2 22 2h60q18 0 18 18v170Q52 208 4 190z',Amendoada:'M4 190V96Q14 8 52-28 90 8 100 96v94Q52 208 4 190z'};
+function un(el,co,fo){const [a,b]=CO[co],X=[30,164,298,432,566],Y=[92,46,24,46,92];el.innerHTML=X.map((x,i)=>'<g transform="translate('+x+' '+Y[i]+')"><path d="M-8 480V150Q-8 74 52 74t60 76v330z" fill="'+['#8d5438','#8d5438','#8d5438','#8d5438','#8d5438'][i]+'"/><path d="M8 236q44 18 88 0M14 340q38 14 76 0M16 356q36 12 72 0" stroke="#6d3c26" stroke-width="5" fill="none" stroke-linecap="round"/><path d="'+SH[fo]+'" fill="#f3d3c4"/><g class="ti" style="--k:'+i+'"><path d="'+SH[fo]+'" fill="'+a+'"/><path d="M26 164V'+(fo==='Amendoada'?92:70)+'q2-30 16-44" stroke="'+b+'" stroke-width="13" stroke-linecap="round" fill="none"/></g></g>').join('')+'<g class="pin"><path d="M-13-8h26l5 40q-18 18-36 0z" fill="'+a+'"/><path d="M-11-34h22v28h-22z" fill="#e9e9f2"/><path d="M-19-236q19-14 38 0l-5 204h-28z" fill="#2a1259"/><path d="M-9-214v160" stroke="#6a4bb0" stroke-width="6" stroke-linecap="round"/></g>'}
+un($('#u1'),'Vermelho','Redonda');let uu='';addEventListener('escolha',e=>{const k=e.detail.cor[0]+e.detail.for[0];if(k!==uu)un($('#u2'),e.detail.cor[0],e.detail.for[0]);uu=k});
+monta();</script></body></html>

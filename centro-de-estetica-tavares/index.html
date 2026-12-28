@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Centro de Estética Tavares (prévia de site)</title><meta name="description" content="Prévia de site criada para Centro de Estética Tavares, em Rio Branco, AC. Ainda não é o site oficial.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#8fcbb0">
+<meta property="og:title" content="Centro de Estética Tavares: prévia do site"><meta property="og:description" content="Uma pausa para você, na Avenida Ceará."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://previassite.vercel.app/centro-de-estetica-tavares"><meta property="og:image" content="https://previassite.vercel.app/centro-de-estetica-tavares/capa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%238fcbb0%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-size%3D%2240%22%20font-weight%3D%22800%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%230e3326%22%3EC%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Mukta:wght@400;500;600;700&display=swap">
+<style>/* Núcleo comum das prévias: estrutura, acessibilidade e movimento. Cor, letra e protagonista ficam em cada marca. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip;
+ --chega:cubic-bezier(.16,.9,.22,1);--parte:cubic-bezier(.6,.02,.9,.5);--mola:cubic-bezier(.3,1.5,.5,1)}
+h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h2{font:var(--peso,700) clamp(32px,4.6vw,62px)/1.04 var(--titulo);letter-spacing:var(--aperto,-.02em);text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--foco,var(--tinta));outline-offset:3px;border-radius:6px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.pula{position:absolute;left:-999px}.pula:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:12px}
+.fita{background:var(--fita,#000);color:var(--fita-t,#fff);font-size:14px;line-height:1.35;text-align:center;padding:9px 16px}
+.topo{position:sticky;top:0;z-index:20;background:var(--topo,var(--fundo));color:var(--topo-t,var(--tinta))}
+.topo .w{display:flex;align-items:center;gap:26px;height:68px}
+.topo strong{font:var(--peso,700) 21px/1 var(--titulo);margin-right:auto;white-space:nowrap}
+.topo nav a{text-decoration:none;padding:12px 0;margin-left:24px;font-weight:600}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:var(--raio,12px);background:var(--bt);color:var(--bt-t);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;transition:filter .18s,scale .18s}
+.bt:hover{filter:brightness(1.1)}.bt:active{scale:.97}
+.bt.leve{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.topo .bt{min-height:44px;padding:8px 18px;font-size:15.5px}
+/* palco */
+.palco{position:relative;isolation:isolate;overflow:clip;background:var(--palco,var(--fundo));color:var(--palco-t,var(--tinta))}
+.palco h1{font:var(--peso,700) 100px/.86 var(--titulo);letter-spacing:var(--aperto,-.02em);white-space:nowrap;user-select:none}
+.palco h1 span{display:block;width:max-content;overflow:clip;overflow-clip-margin:.06em;padding:.14em .03em .06em 0}
+.palco h1 i{display:inline-block;font-style:normal;animation:sobe .7s var(--chega) calc(var(--n)*28ms + .15s) both}
+@keyframes sobe{from{transform:translateY(125%)}}
+.frase{font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:30ch;font-weight:600;text-wrap:pretty}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nota{font-size:15px;margin-top:16px;opacity:.88}
+/* escolhas: vira mensagem pronta no WhatsApp */
+.monta{padding:clamp(64px,8vw,120px) 0}
+.monta .gr{display:grid;gap:clamp(28px,5vw,80px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:clamp(26px,3.4vw,48px)}
+.monta.so .gr{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.monta .arte{position:sticky;top:96px}
+.monta h2+p{margin-top:14px;max-width:56ch;font-size:18px}
+.gp+.gp{margin-top:26px}.gp legend{font-weight:700;font-size:19px;margin-bottom:12px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops label{position:relative;display:block;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:block;padding:12px 18px;min-height:48px;border-radius:var(--raio,12px);background:var(--op,#0000000d);color:var(--op-t,inherit);font-weight:600;line-height:1.5;transition:background-color .18s,color .18s,scale .18s}
+.ops input:checked+span{background:var(--sel);color:var(--sel-t)}.ops label:active span{scale:.96}
+.ops input:focus-visible+span{outline:3px solid var(--foco,var(--tinta));outline-offset:3px}
+@media(hover:hover){.ops label:hover span{box-shadow:inset 0 0 0 2px var(--sel)}}
+.rec{margin-top:30px;padding:22px;border-radius:calc(var(--raio,12px) + 6px);background:var(--rec,#0000000d);color:var(--rec-t,inherit)}
+.rec b{display:block;margin-bottom:6px}.rec p{white-space:pre-line;min-height:3.1em}.rec .bt{margin-top:16px;width:100%}
+.ex{font-size:14.5px;margin-top:18px;opacity:.85}
+/* passos: a linha se desenha com a rolagem */
+.passos{padding:clamp(56px,7vw,104px) 0;background:var(--passos,transparent);color:var(--passos-t,inherit)}
+.passos ol{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(30px,4vw,56px);padding-top:34px}
+.passos ol:before,.passos ol:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:9px;background:currentColor;opacity:.18}
+.passos ol:after{opacity:1;background:var(--linha,currentColor);transform-origin:0 50%}
+.passos h3{font:var(--peso,700) clamp(21px,2vw,27px)/1.15 var(--titulo)}.passos li p{margin-top:8px;max-width:34ch}
+@supports(animation-timeline:view()){.passos ol:after{animation:risca linear both;animation-timeline:view();animation-range:entry 10% cover 48%}}
+@keyframes risca{from{transform:scaleX(0)}}
+/* onde fica */
+.onde{padding:clamp(60px,7vw,110px) 0;background:var(--onde,transparent);color:var(--onde-t,inherit)}
+.onde .w{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,90px);align-items:end}
+.onde address{font-style:normal;font-size:clamp(20px,2.1vw,28px);line-height:1.35;margin-top:18px;font-weight:500}
+.onde dl{margin:0;display:grid;gap:14px}.onde dt{font-weight:700}.onde dd{margin:2px 0 0}
+.fim{background:var(--fim,#000);color:var(--fim-t,#fff);padding:46px 0 52px;font-size:16px}
+.fim .w{display:grid;grid-template-columns:1fr 1.3fr;gap:26px 60px}.fim strong{font:var(--peso,700) 30px/1.1 var(--titulo)}.fim ul{margin-top:8px;display:grid;gap:6px;padding-left:18px;list-style:disc}
+.barra{display:none}
+@media(max-width:860px){
+ body{padding-bottom:76px}.topo nav,.topo .bt{display:none}.topo .w{height:58px}
+ .monta .gr,.monta.so .gr,.onde .w,.fim .w{grid-template-columns:minmax(0,1fr)}
+ .monta .arte{position:static}
+ .passos ol{grid-template-columns:1fr;padding:0 0 0 28px;gap:28px}
+ .passos ol:before,.passos ol:after{right:auto;bottom:0;height:auto;width:5px;transform-origin:50% 0}@keyframes risca{from{transform:scaleY(0)}}
+ .acoes .bt{flex:1 1 100%}
+ .barra{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--topo,var(--fundo));box-shadow:0 -1px 0 #0002;translate:0 110%;transition:translate .35s var(--chega)}
+ .barra.on{translate:0 0}.barra .bt{flex:1;min-height:50px;padding:8px 12px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{--fundo:#fff;--tinta:#0e3326;--titulo:Philosopher,serif;--texto:Mukta,sans-serif;--peso:700;--aperto:-.035em;--bt:#0e3326;--bt-t:#fff;--palco:#8fcbb0;--topo:#8fcbb0;--fita:#0e3326;--sel:#0e3326;--sel-t:#fff;--op:#e4f3eb;--raio:28px;--rec:#ffd1dc;--passos:#0e3326;--passos-t:#fff;--linha:#ff8fab;--onde:#e4f3eb;--fim:#0e3326;--foco:#0e3326}
+body{font-size:18px}.passos,.fim{--foco:#fff}
+.cena{position:relative;height:clamp(590px,calc(100svh - 106px),820px);display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:40px}
+.palco h1{position:absolute;left:0;top:-6px;color:#fff;z-index:-1}.agua{position:absolute;z-index:-2;left:0;right:0;bottom:0;height:27%;background:#4f9f86}
+#q1{position:absolute;left:50%;translate:-50% 0;bottom:-2%;height:80%;z-index:-1}
+.pd{display:block;overflow:visible}.pd .cai{animation:cai .5s cubic-bezier(.55,0,.9,.6) calc(var(--k)*.2s + .3s) both}#q2 .cai{animation-delay:0s}@keyframes cai{from{transform:translateY(-760px)}}
+.pd .bal{transform-box:fill-box;transform-origin:50% 100%;animation:bal .75s ease-out calc(var(--k)*.2s + .8s) both}#q2 .bal{animation-delay:.5s}@keyframes bal{0%{transform:rotate(0)}22%{transform:rotate(3.4deg)}48%{transform:rotate(-2.2deg)}74%{transform:rotate(1deg)}100%{transform:none}}
+.pd .ond{animation:on 5s ease-out infinite;transform-box:fill-box;transform-origin:center}.pd .ond:nth-child(2){animation-delay:-2.5s}@keyframes on{from{transform:scale(.55);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.pe{max-width:300px;color:#0e3326}.pe .acoes{flex-direction:column;align-items:flex-start}.cena .pe .bt.leve{color:#06241a}.nota{font-weight:600;max-width:14ch;text-align:right;color:#06241a;opacity:1}
+.lago{background:linear-gradient(#8fcbb0 78%,#4f9f86 0);border-radius:30px;padding-top:20px;overflow:clip}#q2{height:min(66vh,560px);margin:auto}
+@media(max-width:860px){.cena{height:auto;min-height:calc(100svh - 96px);flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:22px}#q1{position:relative;left:auto;translate:none;height:min(54vh,460px);margin:20vw auto 0}.agua{height:44%}.pe{max-width:none;background:#fff;border-radius:26px;padding:18px}.pe .acoes{margin-top:12px;flex-direction:row}.frase{font-size:20px}.nota{max-width:none;text-align:left}.acoes .bt.leve{display:none}#q2{height:380px}}</style></head><body>
+<a class="pula" href="#monta">Ir para o conteúdo</a>
+<div class="fita">Prévia criada para apresentação. Ainda não é o site oficial de Centro de Estética Tavares.</div>
+<header class="topo"><div class="w"><strong>Estética Tavares</strong><nav aria-label="Seções"><a href="#monta">Agendar</a><a href="#passos">Como funciona</a><a href="#onde">Onde fica</a></nav><a class="bt" href="#monta">Reservar minha pausa</a></div></header>
+<main>
+<section class="palco"><div class="w cena"><h1 aria-label="Centro de Estética Tavares"><span aria-hidden="true"><i style="--n:0">T</i><i style="--n:1">a</i><i style="--n:2">v</i><i style="--n:3">a</i><i style="--n:4">r</i><i style="--n:5">e</i><i style="--n:6">s</i></span></h1><svg class="pd" id="q1" viewBox="0 0 520 600" aria-hidden="true"></svg><div class="pe"><p class="frase">Uma pausa para você, na Avenida Ceará.</p><div class="acoes"><a class="bt" href="#monta">Reservar minha pausa</a><a class="bt leve" href="https://www.google.com/maps/search/?api=1&query=Centro%20de%20Est%C3%A9tica%20Tavares%2C%20Av.%20Cear%C3%A1%2C%203940%2C%20Esta%C3%A7%C3%A3o%20Experimental%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Ver no mapa</a></div></div><p class="nota">Nota 5,0 no Google em dezembro de 2026</p></div><div class="agua" aria-hidden="true"></div></section>
+<section class="monta" id="monta"><div class="w"><h2>Monte o seu momento</h2><p>Cada cuidado que você escolhe entra na pilha. Depois, diga quando pode vir.</p>
+<form class="gr" id="monta-form"><div class="arte"><div class="lago"><svg class="pd" id="q2" viewBox="0 0 520 600" role="img" aria-label="Ilustração de pedras empilhadas, uma por cuidado escolhido"></svg></div></div><div><fieldset class="gp" data-id="cui" data-rot="Cuidados"><legend>Cuidados</legend><div class="ops"><label><input type="checkbox" name="cui" value="Rosto" checked><span>Rosto</span></label><label><input type="checkbox" name="cui" value="Corpo" checked><span>Corpo</span></label><label><input type="checkbox" name="cui" value="Massagem"><span>Massagem</span></label><label><input type="checkbox" name="cui" value="Sobrancelha"><span>Sobrancelha</span></label><label><input type="checkbox" name="cui" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset><fieldset class="gp" data-id="vez" data-rot="Primeira vez"><legend>É a sua primeira vez?</legend><div class="ops"><label><input type="radio" name="vez" value="Sim" checked><span>Sim</span></label><label><input type="radio" name="vez" value="Já sou cliente"><span>Já sou cliente</span></label></div></fieldset><fieldset class="gp" data-id="dia" data-rot="Melhor dia"><legend>Melhor dia</legend><div class="ops" data-dias="0,6"></div></fieldset><fieldset class="gp" data-id="per" data-rot="Período"><legend>Período</legend><div class="ops"><label><input type="radio" name="per" value="Manhã" checked><span>Manhã</span></label><label><input type="radio" name="per" value="Tarde"><span>Tarde</span></label></div></fieldset><div class="rec" aria-live="polite"><b>Seu pedido de horário</b><p id="rec-t"></p><a class="bt" id="rec-b" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div><p class="ex">Cuidados de exemplo. A lista oficial do centro entra no lugar. Não envie dados de saúde por aqui.</p></div></form></div></section>
+<section class="passos" id="passos"><div class="w"><h2>Sem pressa, do começo ao fim</h2><ol><li><h3>Escolha os cuidados</h3><p>Se tiver dúvida, marque &quot;Ainda não sei&quot;.</p></li><li><h3>Combine o horário</h3><p>A resposta chega no WhatsApp.</p></li><li><h3>Faça a sua pausa</h3><p>A equipe explica cada etapa antes de começar.</p></li></ol></div></section>
+<section class="onde" id="onde"><div class="w"><div><h2>Onde fica</h2><address>Av. Ceará, 3940<br>Estação Experimental<br>Rio Branco, AC</address><div class="acoes" data-x><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Centro%20de%20Est%C3%A9tica%20Tavares%2C%20Av.%20Cear%C3%A1%2C%203940%2C%20Esta%C3%A7%C3%A3o%20Experimental%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Abrir rota</a></div></div>
+<dl><div><dt>WhatsApp</dt><dd>(68) 98402-1810</dd></div><div><dt>Horários</dt><dd>Os horários confirmados pela empresa entram aqui.</dd></div></dl></div></section>
+</main>
+<footer class="fim"><div class="w"><div><strong>Centro de Estética Tavares</strong><p>Rio Branco, Acre</p></div><div><p><b>Para este site ficar pronto, faltam os seus materiais:</b></p><ul><li>fotos do espaço e da equipe</li><li>cuidados oferecidos e preços</li><li>registro profissional e horários</li></ul></div></div></footer>
+<div class="barra"><a class="bt" href="#monta">Reservar minha pausa</a></div>
+<script>const LOJA={"zap":"5568984021810","abre":"Olá! Quero reservar um horário:"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* nome gigante: cada linha ocupa a largura disponível */
+const h1=$('.palco h1');
+function mede(){if(!h1||h1.dataset.livre)return;const cel=innerWidth<=860,L=h1.parentElement.clientWidth*(cel?+h1.dataset.cel||1:+h1.dataset.larg||1);h1.style.fontSize='100px';const m=Math.max(...$$('span',h1).map(s=>s.offsetWidth));h1.style.fontSize=Math.min(cel?999:+h1.dataset.max||400,100*L/m)+'px'}
+mede();addEventListener('resize',mede);document.fonts&&document.fonts.ready.then(()=>{mede();dispatchEvent(new Event('fontes'))});
+/* escolhas -> mensagem */
+const F=$('#monta-form');
+const escolhas=()=>{const o={};$$('fieldset',F).forEach(f=>o[f.dataset.id]=$$('input:checked',f).map(i=>i.value));return o};
+function dias(){$$('[data-dias]',F).forEach(b=>{const fecha=(b.dataset.dias||'').split(',').filter(Boolean).map(Number);let d=new Date(),h='';for(let n=0;n<5;){d.setDate(d.getDate()+1);if(fecha.includes(d.getDay())||['25/12','01/01'].includes(d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})))continue;const t=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}).replace('-feira','');h+=`<label><input type="radio" name="dia" value="${t}" ${n?'':'checked'}><span>${t[0].toUpperCase()+t.slice(1)}</span></label>`;n++}b.innerHTML=h})}
+function monta(){const o=escolhas();const linhas=$$('fieldset',F).filter(f=>o[f.dataset.id].length).map(f=>f.dataset.rot+': '+o[f.dataset.id].join(', '));
+ $('#rec-t').textContent=linhas.join('\n');
+ $('#rec-b').href='https://wa.me/'+LOJA.zap+'?text='+encodeURIComponent('(Teste pela prévia do site)\n'+LOJA.abre+'\n'+linhas.join('\n'));
+ dispatchEvent(new CustomEvent('escolha',{detail:o}))}
+dias();F.addEventListener('change',monta);F.addEventListener('submit',e=>e.preventDefault());
+/* barra do celular some no topo e enquanto a pessoa está escolhendo */
+const ba=$('.barra'),ve={};for(const s of ['.palco','#monta-form'])new IntersectionObserver(e=>{ve[s]=e[e.length-1].isIntersecting;ba.classList.toggle('on',!ve['.palco']&&!ve['#monta-form'])}).observe($(s));
+
+const PD=[[214,66,'#5b6a72','#8d9da5'],[172,58,'#7c6f68','#ab9d94'],[138,50,'#3f4c53','#74848c'],[104,43,'#9a8d84','#c8bcb2'],[74,36,'#55646b','#8b9ba3']];let ns=0;
+function pd(el,n,ant=0){const id='g'+ns++;let y=520,s='<defs>'+PD.map((p,i)=>'<radialGradient id="'+id+i+'" cx=".36" cy=".22" r=".95"><stop stop-color="'+p[3]+'"/><stop offset=".62" stop-color="'+p[2]+'"/><stop offset="1" stop-color="#222d31"/></radialGradient>').join('')+'</defs><g fill="none" stroke="#d8f2e6" stroke-width="3"><ellipse class="ond" cx="260" cy="524" rx="250" ry="38"/><ellipse class="ond" cx="260" cy="524" rx="250" ry="38"/></g><ellipse cx="260" cy="528" rx="222" ry="27" fill="#0e332655"/>';
+ for(let i=0;i<n;i++){const [a,b]=PD[i],h=b*1.5,dx=[0,-9,8,-6,4][i];y-=h;const x=260+dx;s+='<g '+(i<ant?'':'class="cai" ')+'style="--k:'+i+'"><g '+(i<ant?'':'class="bal"')+'><path d="M'+(x-a)+' '+(y+h*.58)+'C'+(x-a)+' '+(y+h*.1)+' '+(x-a*.5)+' '+y+' '+(x+a*.06)+' '+y+'S'+(x+a)+' '+(y+h*.16)+' '+(x+a)+' '+(y+h*.6)+' '+(x+a*.5)+' '+(y+h+3)+' '+x+' '+(y+h+3)+' '+(x-a)+' '+(y+h*1.02)+' '+(x-a)+' '+(y+h*.58)+'z" fill="url(#'+id+i+')"/><path d="M'+(x-a*.62)+' '+(y+h*.34)+'q'+a*.24+'-'+h*.2+' '+a*.62+'-'+h*.2+'" stroke="#ffffff70" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>'}
+ const f='<g class="cai" style="--k:'+n+'"><g transform="translate(262 '+(y-8)+') scale(.92)">'+[0,72,144,216,288].map(r=>'<path d="M0 0C-26-16-24-50 0-56 24-50 26-16 0 0z" fill="#ff8fab" transform="rotate('+r+' 0 -26) translate(0 -26)"/>').join('')+'<circle cy="-26" r="10" fill="#ffd84d"/></g></g>';el.innerHTML=s+(n?f:'')}
+pd($('#q1'),5);let na=0;addEventListener('escolha',e=>{const n=e.detail.cui.length;if(n!==na||!$('#q2').firstChild)pd($('#q2'),n,Math.min(na,n));na=n});
+monta();</script></body></html>
