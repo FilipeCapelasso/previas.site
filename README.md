@@ -2,9 +2,10 @@
 
 Prévias de sites para empresas locais. Cada empresa tem a sua página em `https://previassite.vercel.app/<slug>`; uma não cita a outra.
 
-- `fabrica/base.css`, `base.js`, `gerar.mjs`: núcleo comum. Mudança aqui afeta todas: gere tudo e confira todas.
-- `fabrica/marcas/<slug>.mjs`: identidade, textos e protagonista de uma empresa.
-- `<slug>/index.html`: **gerado**. Não edite à mão; mude a marca e rode `node fabrica/gerar.mjs <slug>`.
+- Padrão atual: cada loja tem `<slug>/index.html` **escrito à mão**, com imagem realista e rolagem que conta uma cena. Vale a skill `site-cinema` do kit da agência; o resumo está em `.claude/skills/nova-previa`.
+- `_motor/`: bibliotecas e motor de movimento comuns (`gsap`, `ScrollTrigger`, `lenis`, `cinema.js`, `relevo.js` foto com profundidade, `tinta.js` troca de cor na foto, `giro.js` objeto que gira, `pedido.js` escolhas e WhatsApp, `base.css`). Mudança aqui afeta todas as páginas novas: confira todas.
+- `fabrica/`: **aposentada**. Gerou páginas iguais. Não use para loja nova nem para refazer. Os arquivos em `fabrica/marcas/` só existem para as lojas que ainda não foram refeitas; ao refazer uma, apague a marca dela.
 - Publicação: a Vercel publica a `main` (projeto `previas.site`). Sem etapa de build.
-- Para criar, mudar ou retirar uma prévia, siga a skill `nova-previa`.
 - Repositório público: nunca coloque lista de contatos, valores negociados, senhas ou chaves.
+- `admin/`: painel com login. A lista de links fica cifrada dentro da página (PBKDF2 + AES-GCM); e-mail e senha não ficam no repositório. O login protege a lista, não as prévias: quem tem o link abre.
+- `LICENCAS.md`: origem de cada foto, letra e modelo 3D. Foto nova entra aqui no mesmo commit.

@@ -1,0 +1,14 @@
+/* base.css: comportamento comum das prévias. Nada de aparência: cor, letra e desenho ficam em cada loja. */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:auto}body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,figure,fieldset,legend,ul,ol,dl,dd{margin:0;padding:0;border:0;min-width:0}ul,ol{list-style:none}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+.pula{position:absolute;left:-999px;top:0;z-index:90;background:#fff;color:#111;padding:12px 18px}.pula:focus{left:12px;top:12px}
+.faixa{position:absolute;left:0;right:0;top:0;z-index:60;text-align:center;font-size:13.5px;line-height:1.3;padding:8px 10px;opacity:.985}
+[data-relevo],[data-pinta]{position:relative;overflow:clip}[data-relevo]>img,[data-pinta]>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.op{position:relative;display:inline-flex;cursor:pointer}.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.op span{display:inline-flex;align-items:center;gap:10px;min-height:48px;-webkit-user-select:none;user-select:none}
+.ops{display:flex;flex-wrap:wrap;gap:10px}.op i{font-style:normal}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.pista{position:relative;height:calc(var(--tela,3)*100svh)}.preso{position:sticky;top:0;height:100svh;overflow:clip}
+@media(prefers-reduced-motion:reduce){.pista{height:100svh}}
+legend{float:left;width:100%}legend+*{clear:both}

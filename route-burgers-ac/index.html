@@ -1,130 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Route Burgers AC (prévia de site)</title><meta name="description" content="Prévia de site criada para Route Burgers AC, em Rio Branco, AC. Ainda não é o site oficial.">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffd21a">
-<meta property="og:title" content="Route Burgers AC: prévia do site"><meta property="og:description" content="Da chapa no Manoel Julião até a sua porta."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://previassite.vercel.app/route-burgers-ac"><meta property="og:image" content="https://previassite.vercel.app/route-burgers-ac/capa.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffd21a%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-size%3D%2240%22%20font-weight%3D%22800%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%232d3040%22%3ER%3C%2Ftext%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
-<style>/* Núcleo comum das prévias: estrutura, acessibilidade e movimento. Cor, letra e protagonista ficam em cada marca. */
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip;
- --chega:cubic-bezier(.16,.9,.22,1);--parte:cubic-bezier(.6,.02,.9,.5);--mola:cubic-bezier(.3,1.5,.5,1)}
-h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
-h2{font:var(--peso,700) clamp(32px,4.6vw,62px)/1.04 var(--titulo);letter-spacing:var(--aperto,-.02em);text-wrap:balance}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--foco,var(--tinta));outline-offset:3px;border-radius:6px}
-.w{width:min(1240px,100% - 40px);margin-inline:auto}
-.pula{position:absolute;left:-999px}.pula:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:12px}
-.fita{background:var(--fita,#000);color:var(--fita-t,#fff);font-size:14px;line-height:1.35;text-align:center;padding:9px 16px}
-.topo{position:sticky;top:0;z-index:20;background:var(--topo,var(--fundo));color:var(--topo-t,var(--tinta))}
-.topo .w{display:flex;align-items:center;gap:26px;height:68px}
-.topo strong{font:var(--peso,700) 21px/1 var(--titulo);margin-right:auto;white-space:nowrap}
-.topo nav a{text-decoration:none;padding:12px 0;margin-left:24px;font-weight:600}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:var(--raio,12px);background:var(--bt);color:var(--bt-t);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;transition:filter .18s,scale .18s}
-.bt:hover{filter:brightness(1.1)}.bt:active{scale:.97}
-.bt.leve{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.topo .bt{min-height:44px;padding:8px 18px;font-size:15.5px}
-/* palco */
-.palco{position:relative;isolation:isolate;overflow:clip;background:var(--palco,var(--fundo));color:var(--palco-t,var(--tinta))}
-.palco h1{font:var(--peso,700) 100px/.86 var(--titulo);letter-spacing:var(--aperto,-.02em);white-space:nowrap;user-select:none}
-.palco h1 span{display:block;width:max-content;overflow:clip;overflow-clip-margin:.06em;padding:.14em .03em .06em 0}
-.palco h1 i{display:inline-block;font-style:normal;animation:sobe .7s var(--chega) calc(var(--n)*28ms + .15s) both}
-@keyframes sobe{from{transform:translateY(125%)}}
-.frase{font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:30ch;font-weight:600;text-wrap:pretty}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.nota{font-size:15px;margin-top:16px;opacity:.88}
-/* escolhas: vira mensagem pronta no WhatsApp */
-.monta{padding:clamp(64px,8vw,120px) 0}
-.monta .gr{display:grid;gap:clamp(28px,5vw,80px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:clamp(26px,3.4vw,48px)}
-.monta.so .gr{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
-.monta .arte{position:sticky;top:96px}
-.monta h2+p{margin-top:14px;max-width:56ch;font-size:18px}
-.gp+.gp{margin-top:26px}.gp legend{font-weight:700;font-size:19px;margin-bottom:12px;padding:0}
-.ops{display:flex;flex-wrap:wrap;gap:10px}
-.ops label{position:relative;display:block;cursor:pointer}
-.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.ops span{display:block;padding:12px 18px;min-height:48px;border-radius:var(--raio,12px);background:var(--op,#0000000d);color:var(--op-t,inherit);font-weight:600;line-height:1.5;transition:background-color .18s,color .18s,scale .18s}
-.ops input:checked+span{background:var(--sel);color:var(--sel-t)}.ops label:active span{scale:.96}
-.ops input:focus-visible+span{outline:3px solid var(--foco,var(--tinta));outline-offset:3px}
-@media(hover:hover){.ops label:hover span{box-shadow:inset 0 0 0 2px var(--sel)}}
-.rec{margin-top:30px;padding:22px;border-radius:calc(var(--raio,12px) + 6px);background:var(--rec,#0000000d);color:var(--rec-t,inherit)}
-.rec b{display:block;margin-bottom:6px}.rec p{white-space:pre-line;min-height:3.1em}.rec .bt{margin-top:16px;width:100%}
-.ex{font-size:14.5px;margin-top:18px;opacity:.85}
-/* passos: a linha se desenha com a rolagem */
-.passos{padding:clamp(56px,7vw,104px) 0;background:var(--passos,transparent);color:var(--passos-t,inherit)}
-.passos ol{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(30px,4vw,56px);padding-top:34px}
-.passos ol:before,.passos ol:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:9px;background:currentColor;opacity:.18}
-.passos ol:after{opacity:1;background:var(--linha,currentColor);transform-origin:0 50%}
-.passos h3{font:var(--peso,700) clamp(21px,2vw,27px)/1.15 var(--titulo)}.passos li p{margin-top:8px;max-width:34ch}
-@supports(animation-timeline:view()){.passos ol:after{animation:risca linear both;animation-timeline:view();animation-range:entry 10% cover 48%}}
-@keyframes risca{from{transform:scaleX(0)}}
-/* onde fica */
-.onde{padding:clamp(60px,7vw,110px) 0;background:var(--onde,transparent);color:var(--onde-t,inherit)}
-.onde .w{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,90px);align-items:end}
-.onde address{font-style:normal;font-size:clamp(20px,2.1vw,28px);line-height:1.35;margin-top:18px;font-weight:500}
-.onde dl{margin:0;display:grid;gap:14px}.onde dt{font-weight:700}.onde dd{margin:2px 0 0}
-.fim{background:var(--fim,#000);color:var(--fim-t,#fff);padding:46px 0 52px;font-size:16px}
-.fim .w{display:grid;grid-template-columns:1fr 1.3fr;gap:26px 60px}.fim strong{font:var(--peso,700) 30px/1.1 var(--titulo)}.fim ul{margin-top:8px;display:grid;gap:6px;padding-left:18px;list-style:disc}
-.barra{display:none}
-@media(max-width:860px){
- body{padding-bottom:76px}.topo nav,.topo .bt{display:none}.topo .w{height:58px}
- .monta .gr,.monta.so .gr,.onde .w,.fim .w{grid-template-columns:minmax(0,1fr)}
- .monta .arte{position:static}
- .passos ol{grid-template-columns:1fr;padding:0 0 0 28px;gap:28px}
- .passos ol:before,.passos ol:after{right:auto;bottom:0;height:auto;width:5px;transform-origin:50% 0}@keyframes risca{from{transform:scaleY(0)}}
- .acoes .bt{flex:1 1 100%}
- .barra{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--topo,var(--fundo));box-shadow:0 -1px 0 #0002;translate:0 110%;transition:translate .35s var(--chega)}
- .barra.on{translate:0 0}.barra .bt{flex:1;min-height:50px;padding:8px 12px;font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-:root{--fundo:#fff;--tinta:#262a3a;--titulo:Overpass,sans-serif;--texto:Overpass,sans-serif;--peso:900;--aperto:-.045em;--bt:#262a3a;--bt-t:#fff;--palco:#ffd21a;--topo:#ffd21a;--fita:#262a3a;--sel:#0b57b5;--sel-t:#fff;--op:#e8eef8;--raio:12px;--rec:#262a3a;--rec-t:#fff;--passos:#0b57b5;--passos-t:#fff;--linha:#ffd21a;--fim:#262a3a;--foco:#0b57b5}
-body{font-weight:500}.rec,.passos,.fim{--foco:#fff}.rec .bt{--bt:#ffd21a;--bt-t:#262a3a}
-.palco{height:clamp(590px,calc(100svh - 106px),820px)}.cena{position:relative;padding-top:18px}.palco h1{line-height:.76}.palco h1 span{padding-bottom:0}
-.pe{margin-top:20px;max-width:400px}.pe .acoes{margin-top:16px}
-.pista{position:absolute;z-index:-2;left:0;right:0;bottom:0;height:130px;background:#4a4f61}.pista:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#fff}.pista b{position:absolute;left:-200px;right:0;bottom:40px;height:12px;background:repeating-linear-gradient(90deg,#ffd21a 0 90px,#0000 90px 160px);animation:corre 1.25s cubic-bezier(.16,.8,.3,1) both}@keyframes corre{from{transform:translateX(160px)}}
-.mo{position:absolute;z-index:-1;right:max(3vw,calc(50vw - 640px));bottom:44px;width:min(42vw,66vh,600px);animation:mchega 1.25s cubic-bezier(.16,.9,.22,1) .1s both}.mo svg{display:block;width:100%;overflow:visible}
-@keyframes mchega{from{transform:translateX(-120vw)}}
-.rd{transform-box:fill-box;transform-origin:center;animation:roda 1.25s cubic-bezier(.16,.9,.22,1) .1s both}@keyframes roda{from{transform:rotate(-1500deg)}}
-.cp{transform-origin:496px 380px;animation:mergulha 1.5s .1s both}@keyframes mergulha{0%,30%{transform:none}62%{transform:rotate(3.6deg) translateY(7px)}82%{transform:rotate(-1.4deg)}100%{transform:none}}
-.mapa{background:#bfe3a8;border-radius:24px;overflow:clip}#s2{display:block;width:100%;max-height:min(70vh,620px)}
-#s2 .pl{transform-box:fill-box;transform-origin:50% 100%;animation:planta .45s var(--mola) both}@keyframes planta{from{transform:scaleY(0)}}#s2 .rt{stroke-dasharray:1;animation:trilha 1.1s cubic-bezier(.4,0,.2,1) both}@keyframes trilha{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(max-width:860px){.palco{height:auto;min-height:calc(100svh - 96px);padding-bottom:300px}.pe{max-width:none;margin-top:14px}.frase{font-size:20px}.acoes .bt.leve{display:none}.mo{right:3vw;width:min(84vw,38vh);bottom:38px}.pista{height:104px}.pista b{bottom:30px;height:9px}#s2{max-height:400px}}</style></head><body>
-<a class="pula" href="#monta">Ir para o conteúdo</a>
-<div class="fita">Prévia criada para apresentação. Ainda não é o site oficial de Route Burgers AC.</div>
-<header class="topo"><div class="w"><strong>Route Burgers</strong><nav aria-label="Seções"><a href="#monta">Monte a rota</a><a href="#passos">Como funciona</a><a href="#onde">Onde fica</a></nav><a class="bt" href="#monta">Montar minha rota</a></div></header>
+<title>Route Burgers AC, Rio Branco (prévia)</title>
+<meta name="description" content="Da chapa no Manoel Julião até a sua porta. Prévia de site, ainda não oficial."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10241C">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Route Burgers AC"><meta property="og:description" content="Suba na garupa: da chapa até a sua porta. Prévia de site."><meta property="og:url" content="https://previassite.vercel.app/route-burgers-ac"><meta property="og:image" content="https://previassite.vercel.app/route-burgers-ac/capa.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/route-burgers-ac/overpass-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/_motor/cinema.css"><link rel="stylesheet" href="/_motor/base.css">
+<style>
+@font-face{font-family:Placa;src:url(/route-burgers-ac/overpass-800.woff2) format("woff2");font-weight:800;font-display:swap}@font-face{font-family:Placa;src:url(/route-burgers-ac/overpass-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Placa;src:url(/route-burgers-ac/overpass-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--v:#00543A;--a:#FFC400;--n:#141618;--b:#fff}
+body{background:var(--n);color:#fff;font:400 19px/1.5 Placa,sans-serif}
+h1,h2,.pl{font-weight:800;line-height:1;letter-spacing:-.025em}
+:focus-visible,.op input:focus-visible+span{outline:3px solid var(--a);outline-offset:4px}
+.faixa{background:var(--n)}
+.placa{background:var(--v);border:clamp(4px,.45vw,7px) solid #fff;border-radius:clamp(14px,1.5vw,24px);box-shadow:0 0 0 clamp(4px,.4vw,6px) var(--v),0 30px 60px rgba(0,0,0,.45)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:14px 30px 10px;background:var(--a);color:#141618;font-weight:800;font-size:20px;text-decoration:none;border-radius:12px;transition:transform .25s,background .25s}.bt:hover{transform:translateX(6px);background:#FFD84D}
+.rua .preso{background:#1a1512}
+.cena{position:absolute;inset:-2% 0;background:url(/route-burgers-ac/fundo.webp) 0 58%/auto 104%;will-change:background-position;filter:brightness(.74) contrast(1.16) saturate(1.2)}.cena+.riscos{z-index:1}.rua .preso:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(6,6,10,.62))}
+.riscos{position:absolute;left:0;right:0;bottom:9%;height:1.6vh;background:repeating-linear-gradient(90deg,var(--a) 0 22vw,transparent 22vw 40vw);opacity:.9;filter:blur(1.5px)}
+.moto{position:absolute;left:69%;bottom:11%;width:min(54vw,800px);z-index:4}.moto img{width:100%;height:auto;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))}
+.moto:before{content:"";position:absolute;left:6%;right:2%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.farol{position:absolute;left:92%;top:44%;width:75vw;height:34vh;transform:translateY(-22%);background:radial-gradient(ellipse at 0 40%,rgba(255,240,200,.62),rgba(255,235,190,.16) 38%,transparent 68%);filter:blur(14px);mix-blend-mode:screen;pointer-events:none}
+.p0{position:absolute;z-index:3;left:max(20px,4vw);top:clamp(56px,9vh,100px);padding:clamp(18px,2.4vw,40px) clamp(20px,3vw,52px)}.p0{max-width:46vw}.p0 h1{font-size:clamp(48px,6.7vw,126px)}.p0 p{font-weight:600;font-size:clamp(18px,1.9vw,31px);margin-top:12px;line-height:1.25;max-width:26ch}
+.p0:after,.pp:after{content:"";position:absolute;top:calc(100% + 6px);left:16%;right:16%;height:100vh;border:solid #59605f;border-width:0 clamp(8px,.9vw,15px);z-index:-1}
+.pp{position:absolute;z-index:3;top:clamp(76px,13vh,140px);left:0;padding:clamp(18px,2vw,34px) clamp(24px,3vw,52px);white-space:nowrap}.pp .pl{font-size:clamp(46px,7vw,128px)}.pp small{display:block;font-weight:600;font-size:clamp(18px,1.6vw,26px);margin-top:10px}
+.vai{position:absolute;z-index:6;left:max(20px,4vw);bottom:clamp(30px,6vh,60px)}
+.bau{position:relative;background:var(--a);color:#141618;padding:9vh max(20px,4vw)}
+.bau h2{font-size:clamp(46px,5.4vw,100px);max-width:13ch}.bau .p{max-width:42ch;margin-top:20px;font-weight:600}
+.mesa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4vw;align-items:start}.col{position:sticky;top:5vh}
+.vit{position:relative;height:56svh;min-height:340px}.vit img{position:absolute;height:auto}.lanche{left:2%;bottom:9%;width:min(60%,62svh);opacity:0;filter:drop-shadow(0 26px 18px rgba(60,40,0,.42))}.lanche.on{opacity:1}
+.ex1{right:0;bottom:7%;width:33%;filter:drop-shadow(0 20px 14px rgba(60,40,0,.4))}.ex2{right:4%;top:2%;width:20%;filter:drop-shadow(0 20px 14px rgba(60,40,0,.4))}.vit .off{visibility:hidden}
+.il{position:absolute;left:0;bottom:0;font-size:15px;font-weight:600}
+form{background:var(--n);color:#fff;border-radius:24px;padding:clamp(24px,3vw,46px)}legend{font-weight:800;font-size:22px;margin:30px 0 14px}fieldset:first-of-type legend{margin-top:0}
+.g-lan .ops{display:grid;gap:10px}.g-lan .op{width:100%}.op span{padding:12px 20px 8px;border:3px solid #fff;border-radius:12px;background:var(--v);font-weight:800;font-size:20px;transition:transform .25s,background .2s,color .2s}.g-lan .op span{width:100%;font-size:clamp(26px,2.6vw,40px);justify-content:space-between}.g-lan .op span:after{content:"";border:solid currentColor;border-width:5px 5px 0 0;width:15px;height:15px;transform:rotate(45deg);margin-right:8px}
+.op:hover span{transform:translateX(5px)}.op input:checked+span{background:var(--a);color:#141618;border-color:var(--a)}
+.env{margin-top:34px;border-top:6px dashed var(--a);padding-top:24px}.env p{margin-bottom:18px;font-weight:600}.env .bt{width:100%}.ex{font-size:15.5px;color:#d5d8d6;margin:16px 0 0!important;font-weight:400!important}
+.fim{min-height:92svh;display:grid;place-items:center;padding:12vh max(20px,4vw);background:linear-gradient(rgba(8,10,16,.35),rgba(8,10,16,.35)),url(/route-burgers-ac/fundo.webp) 30% 50%/cover}
+.fim .placa{position:relative;padding:clamp(26px,4vw,70px);width:min(1180px,100%)}.fim h2{font-size:clamp(40px,7vw,122px)}.fim ul{margin:26px 0;display:grid;gap:6px;font-weight:600;font-size:clamp(19px,1.7vw,26px)}.fim .ac{display:flex;flex-wrap:wrap;gap:14px}.fim .vz{background:#fff}
+.rod{padding:26px max(20px,4vw);font-size:15.5px}
+@media(max-width:760px){.moto{width:104vw;left:50%;bottom:21%}.p0{right:20px;max-width:none}.vai{top:auto;bottom:26px;left:20px;right:20px;display:flex}.riscos{bottom:20%}.p0 h1{font-size:13.6vw}.mesa{grid-template-columns:1fr}.col{position:relative;top:0}.vit{height:80vw;min-height:0}.bau form{margin:0 -8px}.pp .pl{font-size:13vw}}
+</style></head><body>
+<a class="pula" href="#pedido">Pular para o pedido</a>
 <main>
-<section class="palco"><div class="w cena"><h1 aria-label="Route Burgers AC" data-larg="0.6"><span aria-hidden="true"><i style="--n:0">R</i><i style="--n:1">O</i><i style="--n:2">U</i><i style="--n:3">T</i><i style="--n:4">E</i></span><span aria-hidden="true"><i style="--n:5">B</i><i style="--n:6">U</i><i style="--n:7">R</i><i style="--n:8">G</i><i style="--n:9">E</i><i style="--n:10">R</i><i style="--n:11">S</i></span></h1><div class="pe"><p class="frase">Da chapa no Manoel Julião até a sua porta.</p><div class="acoes"><a class="bt" href="#monta">Montar minha rota</a><a class="bt leve" href="https://www.google.com/maps/search/?api=1&query=Route%20Burgers%20AC%2C%20Rua%20Veterano%20R.%20Pinto%2C%20258%2C%20Manoel%20Juli%C3%A3o%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Ver no mapa</a></div><p class="nota">Nota 4,7 no Google em dezembro de 2026</p></div></div><div class="pista" aria-hidden="true"><b></b></div><div class="mo" aria-hidden="true"><svg viewBox="0 0 620 470"><g class="rd"><circle cx="122" cy="380" r="76" fill="#22242f"/><circle cx="122" cy="380" r="46" fill="#cfd3de"/><g stroke="#22242f" stroke-width="9"><path d="M122 336v88M78 380h88M91 349l62 62M153 349l-62 62"/></g></g><g class="rd"><circle cx="496" cy="380" r="76" fill="#22242f"/><circle cx="496" cy="380" r="46" fill="#cfd3de"/><g stroke="#22242f" stroke-width="9"><path d="M496 336v88M452 380h88M465 349l62 62M527 349l-62 62"/></g></g><g class="cp"><path d="M122 380l128-26 88 0" stroke="#8b90a1" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M60 306q56-62 142-52l66 26 86 2 38 74H226q-26-60-92-52-44 4-60 24z" fill="#e8431b"/><path d="M344 356l46-20 40-186 34-6 60 158q-46-14-78 18l-22 36z" fill="#e8431b"/><path d="M466 156l34 224" stroke="#8b90a1" stroke-width="17" stroke-linecap="round"/><path d="M430 132l-46-26M432 134l42 12" stroke="#22242f" stroke-width="15" stroke-linecap="round"/><path d="M452 158h44q16 16 0 34h-38z" fill="#fff3b0"/><path d="M172 238h148q14 24-10 30H196q-26-4-24-30z" fill="#22242f"/><rect x="22" y="72" width="170" height="156" rx="16" fill="#2d6bdc"/><path d="M22 112h170" stroke="#1d4aa0" stroke-width="7"/><path d="M66 166q0-34 41-34t41 34z" fill="#ffd21a"/><rect x="62" y="171" width="90" height="11" rx="5" fill="#fff"/><path d="M66 187h82v5q0 14-14 14H80q-14 0-14-14z" fill="#ffd21a"/><path d="M284 244l76 12 18 78" stroke="#20304f" stroke-width="42" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M362 344h54q10 20-6 22h-56z" fill="#111319"/><path d="M250 246q-14-98 42-122 48-6 56 32l-16 92z" fill="#f4f5f8"/><path d="M306 148l54 38 40-68" stroke="#f4f5f8" stroke-width="29" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="399" cy="116" r="15" fill="#22242f"/><path d="M262 78q0-62 60-62 58 2 58 60 0 40-36 44h-50q-32-4-32-42z" fill="#e8431b"/><path d="M322 52h54q10 30-8 44h-46q-12-22 0-44z" fill="#20222c"/></g></svg></div></section>
-<section class="monta" id="monta"><div class="w"><h2>Por onde passa o seu pedido?</h2><p>Cada escolha vira uma placa na estrada. No fim da rota, o pedido chega no WhatsApp da loja.</p>
-<form class="gr" id="monta-form"><div class="arte"><div class="mapa"><svg id="s2" viewBox="0 0 560 620" role="img" aria-label="Ilustração da rota com uma placa para cada item escolhido"></svg></div></div><div><fieldset class="gp" data-id="lan" data-rot="Lanche"><legend>Lanche</legend><div class="ops"><label><input type="radio" name="lan" value="Clássico" checked><span>Clássico</span></label><label><input type="radio" name="lan" value="Duplo"><span>Duplo</span></label><label><input type="radio" name="lan" value="Com bacon"><span>Com bacon</span></label><label><input type="radio" name="lan" value="Vegetariano"><span>Vegetariano</span></label></div></fieldset><fieldset class="gp" data-id="mais" data-rot="Paradas no caminho"><legend>Paradas no caminho</legend><div class="ops"><label><input type="checkbox" name="mais" value="Batata" checked><span>Batata</span></label><label><input type="checkbox" name="mais" value="Refrigerante"><span>Refrigerante</span></label><label><input type="checkbox" name="mais" value="Milk-shake"><span>Milk-shake</span></label><label><input type="checkbox" name="mais" value="Molho extra"><span>Molho extra</span></label></div></fieldset><fieldset class="gp" data-id="como" data-rot="Fim da rota"><legend>Fim da rota</legend><div class="ops"><label><input type="radio" name="como" value="Entregar em casa" checked><span>Entregar em casa</span></label><label><input type="radio" name="como" value="Retirar na loja"><span>Retirar na loja</span></label></div></fieldset><div class="rec" aria-live="polite"><b>Sua rota</b><p id="rec-t"></p><a class="bt" id="rec-b" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div><p class="ex">Itens de exemplo. O cardápio, os combos e os preços da Route entram no lugar.</p></div></form></div></section>
-<section class="passos" id="passos"><div class="w"><h2>Três paradas e pronto</h2><ol><li><h3>Escolha o lanche</h3><p>E adicione o que quiser no caminho.</p></li><li><h3>Envie a rota</h3><p>O pedido sai escrito no WhatsApp.</p></li><li><h3>Chegou</h3><p>Entrega e pagamento são combinados na conversa.</p></li></ol></div></section>
-<section class="onde" id="onde"><div class="w"><div><h2>Onde fica</h2><address>Rua Veterano R. Pinto, 258<br>Manoel Julião<br>Rio Branco, AC</address><div class="acoes" data-x><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Route%20Burgers%20AC%2C%20Rua%20Veterano%20R.%20Pinto%2C%20258%2C%20Manoel%20Juli%C3%A3o%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Abrir rota</a></div></div>
-<dl><div><dt>WhatsApp</dt><dd>(68) 98422-1769</dd></div><div><dt>Horários</dt><dd>Os horários confirmados pela empresa entram aqui.</dd></div></dl></div></section>
-</main>
-<footer class="fim"><div class="w"><div><strong>Route Burgers AC</strong><p>Rio Branco, Acre</p></div><div><p><b>Para este site ficar pronto, faltam os seus materiais:</b></p><ul><li>fotos dos seus lanches</li><li>cardápio com preços</li><li>horários e taxa de entrega</li></ul></div></div></footer>
-<div class="barra"><a class="bt" href="#monta">Montar minha rota</a></div>
-<script>const LOJA={"zap":"5568984221769","abre":"Olá! Quero fazer um pedido:"};
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* nome gigante: cada linha ocupa a largura disponível */
-const h1=$('.palco h1');
-function mede(){if(!h1||h1.dataset.livre)return;const cel=innerWidth<=860,L=h1.parentElement.clientWidth*(cel?+h1.dataset.cel||1:+h1.dataset.larg||1);h1.style.fontSize='100px';const m=Math.max(...$$('span',h1).map(s=>s.offsetWidth));h1.style.fontSize=Math.min(cel?999:+h1.dataset.max||400,100*L/m)+'px'}
-mede();addEventListener('resize',mede);document.fonts&&document.fonts.ready.then(()=>{mede();dispatchEvent(new Event('fontes'))});
-/* escolhas -> mensagem */
-const F=$('#monta-form');
-const escolhas=()=>{const o={};$$('fieldset',F).forEach(f=>o[f.dataset.id]=$$('input:checked',f).map(i=>i.value));return o};
-function dias(){$$('[data-dias]',F).forEach(b=>{const fecha=(b.dataset.dias||'').split(',').filter(Boolean).map(Number);let d=new Date(),h='';for(let n=0;n<5;){d.setDate(d.getDate()+1);if(fecha.includes(d.getDay())||['25/12','01/01'].includes(d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})))continue;const t=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}).replace('-feira','');h+=`<label><input type="radio" name="dia" value="${t}" ${n?'':'checked'}><span>${t[0].toUpperCase()+t.slice(1)}</span></label>`;n++}b.innerHTML=h})}
-function monta(){const o=escolhas();const linhas=$$('fieldset',F).filter(f=>o[f.dataset.id].length).map(f=>f.dataset.rot+': '+o[f.dataset.id].join(', '));
- $('#rec-t').textContent=linhas.join('\n');
- $('#rec-b').href='https://wa.me/'+LOJA.zap+'?text='+encodeURIComponent('(Teste pela prévia do site)\n'+LOJA.abre+'\n'+linhas.join('\n'));
- dispatchEvent(new CustomEvent('escolha',{detail:o}))}
-dias();F.addEventListener('change',monta);F.addEventListener('submit',e=>e.preventDefault());
-/* barra do celular some no topo e enquanto a pessoa está escolhendo */
-const ba=$('.barra'),ve={};for(const s of ['.palco','#monta-form'])new IntersectionObserver(e=>{ve[s]=e[e.length-1].isIntersecting;ba.classList.toggle('on',!ve['.palco']&&!ve['#monta-form'])}).observe($(s));
-
-const PLACA=(x,y,t,c,l)=>{const w=Math.max(104,t.length*13.4+34);return '<g class="pl"><path d="M'+x+' '+(y+4)+'v66" stroke="#6b7084" stroke-width="9"/><rect x="'+(x-w/2)+'" y="'+(y-50)+'" width="'+w+'" height="56" rx="11" fill="'+c+'"/><rect x="'+(x-w/2+5)+'" y="'+(y-45)+'" width="'+(w-10)+'" height="46" rx="7" fill="none" stroke="'+l+'" stroke-width="3"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" font-family="Overpass" font-weight="700" font-size="22" fill="'+l+'">'+t+'</text></g>'};
-const EST='M110 640C110 520 430 540 430 440S120 380 120 290 420 240 420 130',P=[[250,500],[300,372],[262,262],[262,150]];
-addEventListener('escolha',e=>{const d=e.detail,casa=d.como[0]==='Entregar em casa';$('#s2').innerHTML='<g fill="#7fbf6a"><circle cx="40" cy="430" r="46"/><circle cx="520" cy="560" r="54"/><circle cx="530" cy="300" r="42"/><circle cx="36" cy="150" r="52"/></g><path d="'+EST+'" fill="none" stroke="#4a4f61" stroke-width="74" stroke-linecap="round"/><path class="rt" pathLength="1" d="'+EST+'" fill="none" stroke="#ffd21a" stroke-width="10" stroke-linecap="round"/>'
- +'<g transform="translate(420 96)">'+(casa?'<path d="M-62 8L0-52 62 8z" fill="#e8431b"/><rect x="-46" y="6" width="92" height="66" fill="#fff"/><rect x="-14" y="26" width="28" height="46" fill="#0b57b5"/>':'<rect x="-62" y="-22" width="124" height="94" fill="#fff"/><path d="M-70-46H70l8 34H-78z" fill="#e8431b"/><path d="M-42-46h28l-4 34h-30zM14-46h28l6 34H18z" fill="#fff"/><rect x="-40" y="14" width="80" height="34" fill="#0b57b5"/>')+'</g>'
- +PLACA(270,574,d.lan[0],'#0b57b5','#fff')+d.mais.map((t,i)=>PLACA([352,262,290,150][i],[424,338,216,132][i],t,['#ffd21a','#fff'][i%2],'#262a3a')).join('')});
-monta();</script></body></html>
+<section class="pista rua" style="--tela:5"><div class="preso"><p class="faixa">Prévia para apresentação. Ainda não é o site oficial.</p><div class="cena"></div><div class="riscos"></div>
+ <div class="placa p0"><h1>Route Burgers AC</h1><p>Da chapa no Manoel Julião até a sua porta.</p></div>
+ <div class="placa pp" aria-hidden="true"><p class="pl">Saiu da chapa</p><small>Manoel Julião</small></div><div class="placa pp" aria-hidden="true"><p class="pl">Entrou no baú</p><small>Lanche, batata e bebida</small></div><div class="placa pp" aria-hidden="true"><p class="pl">Sua porta</p><small>É só descer e buscar</small></div>
+ <div class="moto"><span class="farol"></span><img src="/route-burgers-ac/moto.webp" srcset="/route-burgers-ac/moto-m.webp 782w, /route-burgers-ac/moto.webp 782w" sizes="(max-width:760px) 104vw, 840px" width="782" height="635" alt="Motoboy com baú levando o pedido à noite. Imagem ilustrativa." fetchpriority="high"></div>
+ <a class="bt vai" href="#pedido">Montar minha rota</a></div></section>
+<section class="bau" id="pedido">
+<div class="mesa"><div class="col"><h2>Por onde passa o seu pedido?</h2><p class="p">Cada escolha vira uma placa na estrada. No fim da rota, o pedido chega no WhatsApp da loja.</p><div class="vit" aria-hidden="true"><img src="/route-burgers-ac/classico.webp" srcset="/route-burgers-ac/classico-m.webp 900w, /route-burgers-ac/classico.webp 1100w" sizes="50vw" width="1100" height="856" alt="" class="lanche" data-l="Clássico" loading="lazy"><img src="/route-burgers-ac/duplo.webp" srcset="/route-burgers-ac/duplo-m.webp 900w, /route-burgers-ac/duplo.webp 1100w" sizes="50vw" width="1100" height="1029" alt="" class="lanche" data-l="Duplo" loading="lazy"><img src="/route-burgers-ac/bacon.webp" srcset="/route-burgers-ac/bacon-m.webp 900w, /route-burgers-ac/bacon.webp 1100w" sizes="50vw" width="1100" height="849" alt="" class="lanche" data-l="Com_bacon" loading="lazy"><img src="/route-burgers-ac/batata.webp" srcset="/route-burgers-ac/batata-m.webp 900w, /route-burgers-ac/batata.webp 900w" sizes="30vw" width="900" height="652" alt="" class="ex1" data-m="Batata" loading="lazy"><img src="/route-burgers-ac/shake.webp" srcset="/route-burgers-ac/shake-m.webp 820w, /route-burgers-ac/shake.webp 900w" sizes="20vw" width="900" height="1647" alt="" class="ex2" data-m="Milk-shake" loading="lazy"><p class="il">Fotos ilustrativas</p></div></div>
+<form data-pedido data-zap="5568984221769" data-abre="Olá! Quero fazer um pedido:"><fieldset data-id="lan" data-nome="Lanche" class="g-lan"><legend>Lanche</legend><div class="ops"><label class="op"><input type="radio" name="lan" value="Clássico" checked><span>Clássico</span></label><label class="op"><input type="radio" name="lan" value="Duplo"><span>Duplo</span></label><label class="op"><input type="radio" name="lan" value="Com bacon"><span>Com bacon</span></label></div></fieldset>
+<fieldset data-id="mais" data-nome="Paradas no caminho" class="g-mais"><legend>Paradas no caminho</legend><div class="ops"><label class="op"><input type="checkbox" name="mais" value="Batata" checked><span>Batata</span></label><label class="op"><input type="checkbox" name="mais" value="Refrigerante"><span>Refrigerante</span></label><label class="op"><input type="checkbox" name="mais" value="Milk-shake"><span>Milk-shake</span></label><label class="op"><input type="checkbox" name="mais" value="Molho extra"><span>Molho extra</span></label></div></fieldset>
+<fieldset data-id="como" data-nome="Fim da rota" class="g-como"><legend>Fim da rota</legend><div class="ops"><label class="op"><input type="radio" name="como" value="Entregar em casa" checked><span>Entregar em casa</span></label><label class="op"><input type="radio" name="como" value="Retirar na loja"><span>Retirar na loja</span></label></div></fieldset><div class="env"><p data-frase="Escolha o lanche para começar." aria-live="polite"></p><a class="bt" data-envia href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><p class="ex">Itens de exemplo. O cardápio, os combos e os preços da Route entram no lugar.</p></div></form></div></section>
+<section class="fim"><div class="placa"><h2>Rua Veterano R. Pinto, 258</h2><ul><li>Manoel Julião, Rio Branco, AC</li><li>(68) 98422-1769</li></ul><div class="ac"><a class="bt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Route%20Burgers%20AC%2C%20Rua%20Veterano%20R.%20Pinto%2C%20258%2C%20Manoel%20Juli%C3%A3o%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Como chegar</a><a class="bt vz" href="#pedido">Montar minha rota</a></div></div></section>
+</main><footer class="rod">Nota 4,7 no Google em dezembro de 2026. Fotos ilustrativas, não são da loja.</footer>
+<script src="/_motor/gsap.min.js" defer></script><script src="/_motor/ScrollTrigger.min.js" defer></script><script src="/_motor/lenis.min.js" defer></script><script src="/_motor/pedido.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fm=$('[data-pedido]');
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});if(!calmo&&window.Lenis&&matchMedia('(pointer:fine)').matches){const l=new Lenis({anchors:true});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}}
+const cen=$('.cena'),ris=$('.riscos'),moto=$('.moto');let vel=0,x=0,y0=scrollY;
+if(!calmo){let vis=true;new IntersectionObserver(e=>vis=e.at(-1).isIntersecting).observe($('.rua'));let ta=performance.now();const anda=t=>{const d=Math.min(50,t-ta)/16.7;ta=t;const dy=scrollY-y0;y0=scrollY;vel+=((8+Math.max(-60,Math.min(90,dy*1.6)))-vel)*.08;if(vis){x-=vel*d*innerWidth/1400;cen.style.backgroundPositionX=x*.8+'px';ris.style.backgroundPositionX=x*1.7+'px';moto.style.setProperty('--b',Math.sin(t*.021)*1.1+'px')}requestAnimationFrame(anda)};requestAnimationFrame(anda)}
+ris.style.backgroundSize='40vw 100%';
+if(window.gsap&&!calmo){gsap.set(moto,{xPercent:-50});const cel=innerWidth<=760;gsap.from(moto,{x:-innerWidth,duration:1.6,ease:'power3.out',delay:.15});
+gsap.to($('.moto img'),{y:3,duration:.09,repeat:-1,yoyo:true,ease:'sine.inOut'});
+const t=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.rua',start:'top top',end:'bottom bottom',scrub:.5}});
+t.to('.p0',{x:()=>-innerWidth*1.2,duration:.2},.03);$$('.pp').forEach((p,i)=>{const q=.17+i*.25;t.fromTo(p,{x:()=>innerWidth*1.05},{x:()=>i===2?(innerWidth-p.offsetWidth)/2:-p.offsetWidth-40,duration:i===2?.2:.34},q)});
+t.to(moto,{x:()=>innerWidth*(cel?.05:-.12),duration:.3},.05).to(moto,{x:()=>innerWidth*(cel?-.06:-.26),duration:.3},.38).to(moto,{x:()=>innerWidth*1.25,duration:.14},.86);
+}else gsap&&gsap.set(moto,{xPercent:-50}),$$('.pp').forEach(p=>p.style.display='none');
+let ant;fm.addEventListener('pedido',({detail:{valores:v}})=>{const l=v.lan.itens[0];$$('.lanche').forEach(i=>{const s=i.dataset.l.replace('_',' ')===l;i.classList.toggle('on',s);if(s&&l!==ant&&window.gsap&&!calmo&&ant)gsap.fromTo(i,{y:-innerHeight*.5,rotation:-14},{y:0,rotation:0,duration:.75,ease:'bounce.out'})});ant=l;
+$$('[data-m]').forEach(i=>{const s=v.mais.itens.includes(i.dataset.m),e=!i.classList.contains('off');if(s===e)return;i.classList.toggle('off',!s);if(s&&window.gsap&&!calmo)gsap.fromTo(i,{x:innerWidth*.4,rotation:18},{x:0,rotation:0,duration:.7,ease:'back.out(1.3)'})})});
+pedidoAgora();addEventListener('load',()=>window.ScrollTrigger&&ScrollTrigger.refresh())});
+</script></body></html>

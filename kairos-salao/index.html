@@ -1,134 +1,60 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kairós Salão de Beleza (prévia de site)</title><meta name="description" content="Prévia de site criada para Kairós Salão de Beleza, em Rio Branco, AC. Ainda não é o site oficial.">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#3a1034">
-<meta property="og:title" content="Kairós Salão de Beleza: prévia do site"><meta property="og:description" content="Em grego, kairós é o momento certo. Reserve o seu."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://previassite.vercel.app/kairos-salao"><meta property="og:image" content="https://previassite.vercel.app/kairos-salao/capa.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233a1034%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-size%3D%2240%22%20font-weight%3D%22800%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EK%3C%2Ftext%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700;800&display=swap">
-<style>/* Núcleo comum das prévias: estrutura, acessibilidade e movimento. Cor, letra e protagonista ficam em cada marca. */
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip;
- --chega:cubic-bezier(.16,.9,.22,1);--parte:cubic-bezier(.6,.02,.9,.5);--mola:cubic-bezier(.3,1.5,.5,1)}
-h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
-h2{font:var(--peso,700) clamp(32px,4.6vw,62px)/1.04 var(--titulo);letter-spacing:var(--aperto,-.02em);text-wrap:balance}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--foco,var(--tinta));outline-offset:3px;border-radius:6px}
-.w{width:min(1240px,100% - 40px);margin-inline:auto}
-.pula{position:absolute;left:-999px}.pula:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:12px}
-.fita{background:var(--fita,#000);color:var(--fita-t,#fff);font-size:14px;line-height:1.35;text-align:center;padding:9px 16px}
-.topo{position:sticky;top:0;z-index:20;background:var(--topo,var(--fundo));color:var(--topo-t,var(--tinta))}
-.topo .w{display:flex;align-items:center;gap:26px;height:68px}
-.topo strong{font:var(--peso,700) 21px/1 var(--titulo);margin-right:auto;white-space:nowrap}
-.topo nav a{text-decoration:none;padding:12px 0;margin-left:24px;font-weight:600}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:var(--raio,12px);background:var(--bt);color:var(--bt-t);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;transition:filter .18s,scale .18s}
-.bt:hover{filter:brightness(1.1)}.bt:active{scale:.97}
-.bt.leve{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.topo .bt{min-height:44px;padding:8px 18px;font-size:15.5px}
-/* palco */
-.palco{position:relative;isolation:isolate;overflow:clip;background:var(--palco,var(--fundo));color:var(--palco-t,var(--tinta))}
-.palco h1{font:var(--peso,700) 100px/.86 var(--titulo);letter-spacing:var(--aperto,-.02em);white-space:nowrap;user-select:none}
-.palco h1 span{display:block;width:max-content;overflow:clip;overflow-clip-margin:.06em;padding:.14em .03em .06em 0}
-.palco h1 i{display:inline-block;font-style:normal;animation:sobe .7s var(--chega) calc(var(--n)*28ms + .15s) both}
-@keyframes sobe{from{transform:translateY(125%)}}
-.frase{font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:30ch;font-weight:600;text-wrap:pretty}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.nota{font-size:15px;margin-top:16px;opacity:.88}
-/* escolhas: vira mensagem pronta no WhatsApp */
-.monta{padding:clamp(64px,8vw,120px) 0}
-.monta .gr{display:grid;gap:clamp(28px,5vw,80px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:clamp(26px,3.4vw,48px)}
-.monta.so .gr{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
-.monta .arte{position:sticky;top:96px}
-.monta h2+p{margin-top:14px;max-width:56ch;font-size:18px}
-.gp+.gp{margin-top:26px}.gp legend{font-weight:700;font-size:19px;margin-bottom:12px;padding:0}
-.ops{display:flex;flex-wrap:wrap;gap:10px}
-.ops label{position:relative;display:block;cursor:pointer}
-.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.ops span{display:block;padding:12px 18px;min-height:48px;border-radius:var(--raio,12px);background:var(--op,#0000000d);color:var(--op-t,inherit);font-weight:600;line-height:1.5;transition:background-color .18s,color .18s,scale .18s}
-.ops input:checked+span{background:var(--sel);color:var(--sel-t)}.ops label:active span{scale:.96}
-.ops input:focus-visible+span{outline:3px solid var(--foco,var(--tinta));outline-offset:3px}
-@media(hover:hover){.ops label:hover span{box-shadow:inset 0 0 0 2px var(--sel)}}
-.rec{margin-top:30px;padding:22px;border-radius:calc(var(--raio,12px) + 6px);background:var(--rec,#0000000d);color:var(--rec-t,inherit)}
-.rec b{display:block;margin-bottom:6px}.rec p{white-space:pre-line;min-height:3.1em}.rec .bt{margin-top:16px;width:100%}
-.ex{font-size:14.5px;margin-top:18px;opacity:.85}
-/* passos: a linha se desenha com a rolagem */
-.passos{padding:clamp(56px,7vw,104px) 0;background:var(--passos,transparent);color:var(--passos-t,inherit)}
-.passos ol{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(30px,4vw,56px);padding-top:34px}
-.passos ol:before,.passos ol:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:9px;background:currentColor;opacity:.18}
-.passos ol:after{opacity:1;background:var(--linha,currentColor);transform-origin:0 50%}
-.passos h3{font:var(--peso,700) clamp(21px,2vw,27px)/1.15 var(--titulo)}.passos li p{margin-top:8px;max-width:34ch}
-@supports(animation-timeline:view()){.passos ol:after{animation:risca linear both;animation-timeline:view();animation-range:entry 10% cover 48%}}
-@keyframes risca{from{transform:scaleX(0)}}
-/* onde fica */
-.onde{padding:clamp(60px,7vw,110px) 0;background:var(--onde,transparent);color:var(--onde-t,inherit)}
-.onde .w{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,90px);align-items:end}
-.onde address{font-style:normal;font-size:clamp(20px,2.1vw,28px);line-height:1.35;margin-top:18px;font-weight:500}
-.onde dl{margin:0;display:grid;gap:14px}.onde dt{font-weight:700}.onde dd{margin:2px 0 0}
-.fim{background:var(--fim,#000);color:var(--fim-t,#fff);padding:46px 0 52px;font-size:16px}
-.fim .w{display:grid;grid-template-columns:1fr 1.3fr;gap:26px 60px}.fim strong{font:var(--peso,700) 30px/1.1 var(--titulo)}.fim ul{margin-top:8px;display:grid;gap:6px;padding-left:18px;list-style:disc}
-.barra{display:none}
-@media(max-width:860px){
- body{padding-bottom:76px}.topo nav,.topo .bt{display:none}.topo .w{height:58px}
- .monta .gr,.monta.so .gr,.onde .w,.fim .w{grid-template-columns:minmax(0,1fr)}
- .monta .arte{position:static}
- .passos ol{grid-template-columns:1fr;padding:0 0 0 28px;gap:28px}
- .passos ol:before,.passos ol:after{right:auto;bottom:0;height:auto;width:5px;transform-origin:50% 0}@keyframes risca{from{transform:scaleY(0)}}
- .acoes .bt{flex:1 1 100%}
- .barra{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--topo,var(--fundo));box-shadow:0 -1px 0 #0002;translate:0 110%;transition:translate .35s var(--chega)}
- .barra.on{translate:0 0}.barra .bt{flex:1;min-height:50px;padding:8px 12px;font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-:root{--fundo:#fff;--tinta:#3a1034;--titulo:Marcellus,serif;--texto:Mulish,sans-serif;--peso:400;--aperto:-.015em;--bt:#3a1034;--bt-t:#fff;--palco:#f4bccb;--topo:#f4bccb;--fita:#3a1034;--sel:#3a1034;--sel-t:#fff;--op:#fbe6ec;--raio:99px;--rec:#3a1034;--rec-t:#fff;--passos:#d9653b;--passos-t:#260a22;--linha:#260a22;--fim:#3a1034;--foco:#3a1034}
-.rec{border-radius:28px;--foco:#fff}.rec .bt{--bt:#f4bccb;--bt-t:#3a1034}
-.cena{position:relative;min-height:clamp(560px,calc(100svh - 106px),800px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 44px;pointer-events:none}.cena a{pointer-events:auto}
-.palco>.fios{position:absolute;z-index:-1;inset:0;width:100%;height:100%;touch-action:pan-y}
-.palco h1{color:#fff;line-height:.9;mix-blend-mode:normal}
-.pe{display:grid;grid-template-columns:auto 1fr auto;gap:20px 44px;align-items:center;background:#f4bccb;border-radius:28px;padding:22px 28px;margin-top:10px}.pe .acoes,.pe .nota{margin:0}.frase{max-width:26ch}
-#f2{display:block;width:100%;height:min(74vh,620px);border-radius:28px;background:#f4bccb}
-@media(min-width:861px){.pe .acoes{flex-wrap:nowrap}.pe .nota{justify-self:end;text-align:right;max-width:15ch}}
-@media(max-width:860px){.cena{min-height:calc(100svh - 96px);padding-bottom:22px}.pe{grid-template-columns:1fr;gap:14px;padding:20px}.frase{font-size:20px}.acoes .bt.leve{display:none}#f2{height:300px}}</style></head><body>
-<a class="pula" href="#monta">Ir para o conteúdo</a>
-<div class="fita">Prévia criada para apresentação. Ainda não é o site oficial de Kairós Salão de Beleza.</div>
-<header class="topo"><div class="w"><strong>Kairós</strong><nav aria-label="Seções"><a href="#monta">Agendar</a><a href="#passos">Como funciona</a><a href="#onde">Onde fica</a></nav><a class="bt" href="#monta">Reservar meu momento</a></div></header>
+<title>Kairós Salão de Beleza, Rio Branco (prévia)</title>
+<meta name="description" content="Em grego, kairós é o momento certo. Reserve o seu. Prévia de site, ainda não oficial."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#C894A2">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Kairós Salão de Beleza"><meta property="og:description" content="Toque na cor e veja o cabelo mudar. Prévia de site."><meta property="og:url" content="https://previassite.vercel.app/kairos-salao"><meta property="og:image" content="https://previassite.vercel.app/kairos-salao/capa.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/kairos-salao/forum-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/_motor/cinema.css"><link rel="stylesheet" href="/_motor/base.css">
+<style>
+@font-face{font-family:Forum;src:url(/kairos-salao/forum-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Mulish;src:url(/kairos-salao/mulish-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Mulish;src:url(/kairos-salao/mulish-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--r:#C894A2;--v:#40101F;--c:#FBEFF0;--o:#8E2C48}
+body{background:var(--c);color:var(--v);font:500 18px/1.6 Mulish,sans-serif}
+h1,h2,.k{font-family:Forum,serif;font-weight:400;line-height:.9;letter-spacing:-.02em}
+:focus-visible,.op input:focus-visible+span{outline:3px solid var(--v);outline-offset:4px;border-radius:30px}
+.faixa{background:var(--v);color:#fff}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:12px 32px;background:var(--v);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:60px;transition:background .3s}.bt:hover{background:var(--o)}
+.fio{position:relative;height:100svh;min-height:600px;overflow:clip;background:#D7AEBB}.fio>img,.fio>figure{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 12%}
+.fio>figure{-webkit-mask:url(/kairos-salao/fios-a.webp) 53% 12%/cover no-repeat;mask:url(/kairos-salao/fios-a.webp) 53% 12%/cover no-repeat;z-index:3}.fio>figure>img{object-position:53% 12%}
+.fio h1{position:absolute;z-index:2;left:0;right:0;top:4%;text-align:center;font-size:clamp(130px,26vw,500px);color:#fff;letter-spacing:-.045em}
+.fio .pe{position:absolute;z-index:5;left:max(20px,4vw);bottom:clamp(28px,6vh,60px);max-width:19ch;font-size:21px;font-weight:700;line-height:1.35}.pe .bt{margin-top:18px}
+.cores{position:absolute;z-index:5;right:max(20px,4vw);bottom:clamp(28px,6vh,60px);display:grid;gap:12px}.cores button{display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;min-height:48px;font-weight:700;font-size:18px;cursor:pointer}.cores i,.g-cor i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 7px 12px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.35);transition:transform .3s}.cores button:hover i{transform:scale(1.12)}.cores [aria-pressed=true] i{outline:3px solid var(--v);outline-offset:4px}
+.tempo{background:#050505;color:#fff}.tempo .preso{display:grid;place-items:center}.tempo figure{height:100svh;width:min(70svh,100vw);position:relative}.tempo figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask:radial-gradient(50% 50%,#000 62%,transparent 98%);mask:radial-gradient(50% 50%,#000 62%,transparent 98%)}
+.tempo .k{position:absolute;z-index:2;font-size:clamp(52px,8.4vw,160px);max-width:7ch}.t1{left:4vw;top:16%}.t2{right:4vw;bottom:12%;text-align:right}
+.agua{position:relative;height:120svh;overflow:clip}.agua figure{position:absolute;inset:0}.agua h2{position:absolute;z-index:2;left:max(20px,4vw);bottom:12vh;color:#fff;font-size:clamp(60px,10vw,190px);max-width:8ch}.agua:after{content:"";position:absolute;inset:0;background:linear-gradient(#050505,transparent 30%,transparent 55%,rgba(20,6,10,.75))}
+.reserva{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reserva figure{position:sticky;top:0;height:100svh}.reserva figure>img{object-position:53% 78%}.reserva form{padding:11vh max(20px,5vw)}.reserva h2{font-size:clamp(56px,7.2vw,132px);color:var(--o)}.p{margin:20px 0 36px;max-width:46ch}
+fieldset{margin-bottom:30px}legend{font-weight:700;font-size:20px;margin-bottom:12px}.op span{padding:8px 22px;border-radius:40px;background:#F1D6DB;font-weight:700;transition:background .2s,color .2s}.op:hover span{background:#E9C2CB}.op input:checked+span{background:var(--v);color:#fff}
+.g-cor .ops{gap:18px}.g-cor .op span,.g-cor .op input:checked+span{flex-direction:column;padding:0;background:none;color:var(--v);gap:8px}.g-cor i{width:72px;height:72px}.g-cor input:checked+span i{outline:4px solid var(--o);outline-offset:4px}
+.dias span{flex-direction:column;gap:0!important;min-width:62px;border-radius:31px!important;padding:12px 6px!important}.dias i{font:400 28px/1.1 Forum}.dias b{font-weight:500;font-size:16px}
+.env{border-top:2px solid var(--r);padding-top:26px;margin-top:40px}.env p{font-weight:700;font-size:20px;margin-bottom:18px}.env .ex{font-size:15.5px;font-weight:500;margin-top:20px}
+.fim{background:var(--v);color:#fff;padding:14vh max(20px,4vw) 11vh}.fim h2{font-size:clamp(58px,11.6vw,224px)}.fim .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-top:40px;font-size:20px}.fim .bt{background:#F3CFD7;color:var(--v)}
+.rod{background:var(--v);color:#fff;padding:24px max(20px,4vw);font-size:15.5px;border-top:1px solid #7a4052}
+@media(max-width:760px){.fio h1{font-size:37vw;top:9%}.fio>img,.fio>figure>img{object-position:54% 40%}.fio>figure{-webkit-mask-position:54% 40%;mask-position:54% 40%}.fio .pe{right:20px;max-width:none;font-size:17px;padding-top:0}.fio .pe p{display:none}.pe .bt{width:100%}.cores{left:0;right:0;bottom:104px;display:flex;justify-content:center;gap:20px}.cores button{flex-direction:column;gap:4px;font-size:15px;color:#40101F;background:rgba(251,239,240,.86);border-radius:40px;padding:8px 8px 10px;width:76px}.tempo .k{font-size:16vw}.reserva{grid-template-columns:1fr}.reserva figure{height:52svh;z-index:3}.reserva form{padding-top:6vh}.g-dia .ops{display:grid;grid-template-columns:repeat(4,1fr)}.dias .op,.dias span{width:100%}.g-cor .ops{justify-content:space-between;gap:6px}.g-cor i{width:60px;height:60px}}
+</style></head><body>
+<a class="pula" href="#pedido">Pular para o pedido</a>
 <main>
-<section class="palco"><canvas class="fios" id="f1" aria-hidden="true"></canvas><div class="w cena"><h1 aria-label="Kairós Salão de Beleza"><span aria-hidden="true"><i style="--n:0">K</i><i style="--n:1">A</i><i style="--n:2">I</i><i style="--n:3">R</i><i style="--n:4">Ó</i><i style="--n:5">S</i></span></h1><div class="pe"><p class="frase">Em grego, kairós é o momento certo. Reserve o seu.</p><div class="acoes"><a class="bt" href="#monta">Reservar meu momento</a><a class="bt leve" href="https://www.google.com/maps/search/?api=1&query=Kair%C3%B3s%20Sal%C3%A3o%20de%20Beleza%2C%20Av.%20Sete%20de%20Setembro%2C%20420%2C%20Nova%20Esperan%C3%A7a%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Ver no mapa</a></div><p class="nota">Nota 5,0 no Google em dezembro de 2026</p></div></div></section>
-<section class="monta" id="monta"><div class="w"><h2>Como você quer sair daqui?</h2><p>Mude a cor e a forma dos fios para mostrar a ideia ao salão. Depois escolha o dia.</p>
-<form class="gr" id="monta-form"><div class="arte"><canvas class="fios" id="f2" role="img" aria-label="Ilustração dos fios na cor e forma escolhidas"></canvas></div><div><fieldset class="gp" data-id="cor" data-rot="Cor"><legend>Cor</legend><div class="ops"><label><input type="radio" name="cor" value="Preto"><span>Preto</span></label><label><input type="radio" name="cor" value="Castanho" checked><span>Castanho</span></label><label><input type="radio" name="cor" value="Ruivo"><span>Ruivo</span></label><label><input type="radio" name="cor" value="Loiro"><span>Loiro</span></label></div></fieldset><fieldset class="gp" data-id="forma" data-rot="Forma"><legend>Forma</legend><div class="ops"><label><input type="radio" name="forma" value="Liso"><span>Liso</span></label><label><input type="radio" name="forma" value="Ondulado" checked><span>Ondulado</span></label><label><input type="radio" name="forma" value="Cacheado"><span>Cacheado</span></label></div></fieldset><fieldset class="gp" data-id="serv" data-rot="Serviço"><legend>Serviço</legend><div class="ops"><label><input type="checkbox" name="serv" value="Corte" checked><span>Corte</span></label><label><input type="checkbox" name="serv" value="Coloração"><span>Coloração</span></label><label><input type="checkbox" name="serv" value="Hidratação"><span>Hidratação</span></label><label><input type="checkbox" name="serv" value="Penteado"><span>Penteado</span></label><label><input type="checkbox" name="serv" value="Unhas"><span>Unhas</span></label></div></fieldset><fieldset class="gp" data-id="dia" data-rot="Dia"><legend>Dia</legend><div class="ops" data-dias="0,1"></div></fieldset><div class="rec" aria-live="polite"><b>Sua reserva</b><p id="rec-t"></p><a class="bt" id="rec-b" href="#" target="_blank" rel="noopener">Reservar pelo WhatsApp</a></div><p class="ex">Serviços de exemplo. A lista e os preços do Kairós entram no lugar.</p></div></form></div></section>
-<section class="passos" id="passos"><div class="w"><h2>Da ideia ao espelho</h2><ol><li><h3>Mostre a ideia</h3><p>Cor, forma e serviço escolhidos na tela.</p></li><li><h3>Combine o horário</h3><p>O salão responde no WhatsApp com a hora certa.</p></li><li><h3>Viva o momento</h3><p>Chegue, sente e deixe com a equipe.</p></li></ol></div></section>
-<section class="onde" id="onde"><div class="w"><div><h2>Onde fica</h2><address>Av. Sete de Setembro, 420<br>Nova Esperança<br>Rio Branco, AC</address><div class="acoes" data-x><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Kair%C3%B3s%20Sal%C3%A3o%20de%20Beleza%2C%20Av.%20Sete%20de%20Setembro%2C%20420%2C%20Nova%20Esperan%C3%A7a%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Abrir rota</a></div></div>
-<dl><div><dt>WhatsApp</dt><dd>(68) 99940-7827</dd></div><div><dt>Horários</dt><dd>Os horários confirmados pela empresa entram aqui.</dd></div></dl></div></section>
-</main>
-<footer class="fim"><div class="w"><div><strong>Kairós Salão de Beleza</strong><p>Rio Branco, Acre</p></div><div><p><b>Para este site ficar pronto, faltam os seus materiais:</b></p><ul><li>fotos dos trabalhos do salão</li><li>serviços e preços</li><li>equipe e horários</li></ul></div></div></footer>
-<div class="barra"><a class="bt" href="#monta">Reservar meu momento</a></div>
-<script>const LOJA={"zap":"5568999407827","abre":"Olá! Quero reservar um horário:"};
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* nome gigante: cada linha ocupa a largura disponível */
-const h1=$('.palco h1');
-function mede(){if(!h1||h1.dataset.livre)return;const cel=innerWidth<=860,L=h1.parentElement.clientWidth*(cel?+h1.dataset.cel||1:+h1.dataset.larg||1);h1.style.fontSize='100px';const m=Math.max(...$$('span',h1).map(s=>s.offsetWidth));h1.style.fontSize=Math.min(cel?999:+h1.dataset.max||400,100*L/m)+'px'}
-mede();addEventListener('resize',mede);document.fonts&&document.fonts.ready.then(()=>{mede();dispatchEvent(new Event('fontes'))});
-/* escolhas -> mensagem */
-const F=$('#monta-form');
-const escolhas=()=>{const o={};$$('fieldset',F).forEach(f=>o[f.dataset.id]=$$('input:checked',f).map(i=>i.value));return o};
-function dias(){$$('[data-dias]',F).forEach(b=>{const fecha=(b.dataset.dias||'').split(',').filter(Boolean).map(Number);let d=new Date(),h='';for(let n=0;n<5;){d.setDate(d.getDate()+1);if(fecha.includes(d.getDay())||['25/12','01/01'].includes(d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})))continue;const t=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}).replace('-feira','');h+=`<label><input type="radio" name="dia" value="${t}" ${n?'':'checked'}><span>${t[0].toUpperCase()+t.slice(1)}</span></label>`;n++}b.innerHTML=h})}
-function monta(){const o=escolhas();const linhas=$$('fieldset',F).filter(f=>o[f.dataset.id].length).map(f=>f.dataset.rot+': '+o[f.dataset.id].join(', '));
- $('#rec-t').textContent=linhas.join('\n');
- $('#rec-b').href='https://wa.me/'+LOJA.zap+'?text='+encodeURIComponent('(Teste pela prévia do site)\n'+LOJA.abre+'\n'+linhas.join('\n'));
- dispatchEvent(new CustomEvent('escolha',{detail:o}))}
-dias();F.addEventListener('change',monta);F.addEventListener('submit',e=>e.preventDefault());
-/* barra do celular some no topo e enquanto a pessoa está escolhendo */
-const ba=$('.barra'),ve={};for(const s of ['.palco','#monta-form'])new IntersectionObserver(e=>{ve[s]=e[e.length-1].isIntersecting;ba.classList.toggle('on',!ve['.palco']&&!ve['#monta-form'])}).observe($(s));
-
-const COR={Preto:[[20,16,26],[62,52,74]],Castanho:[[62,28,20],[150,84,52]],Ruivo:[[132,34,14],[226,104,44]],Loiro:[[168,112,44],[250,214,138]]},FOR={Liso:[4,.004],Ondulado:[24,.011],Cacheado:[30,.03]};
-function fios(cv,o){const c=cv.getContext('2d');let W,H,mx=-999,my=-999,f=[],vis=true,ti=performance.now();const est={a:[...COR[o.cor][0]],b:[...COR[o.cor][1]],amp:FOR[o.forma][0],fr:FOR[o.forma][1]};let alvo=est;
- function tam(){const d=Math.min(devicePixelRatio||1,1.75);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);const N=Math.round(Math.min(420,W*o.larg/2.7));f=Array.from({length:N},(_,i)=>{const u=(i*0.61803)%1;return{u,l:.74+.3*((i*.37)%1),p:i*1.7,t:(i*.753)%1,w:2.2+4.4*((i*.29)%1),d:new Float32Array(26)}}).sort((a,b)=>a.t-b.t)}
- function q(t){const ent=calmo?1:Math.min(1,(t-ti)/1500),e=1-Math.pow(1-ent,3);for(let i=0;i<3;i++){est.a[i]+=(alvo.a[i]-est.a[i])*.09;est.b[i]+=(alvo.b[i]-est.b[i])*.09}est.amp+=(alvo.amp-est.amp)*.07;est.fr+=(alvo.fr-est.fr)*.07;
-  c.clearRect(0,0,W,H);c.lineCap='round';const x0=W*o.x,lw=W*o.larg;for(const s of f){const L=H*s.l*o.alt*e,n=25,mech=Math.floor(s.u*9),ph=mech*.8+s.p*.05;c.beginPath();
-   for(let j=0;j<=n;j++){const k=j/n,y=-10+L*k,on=est.amp*Math.min(1,k*2.4)*Math.sin(y*est.fr+ph+t*.0006)+7*Math.sin(t*.0009+s.u*5)*k;let x=x0+s.u*lw+(s.u-.5)*o.abre*W*k*k+on;const dx=x+s.d[j]-mx,dy=y-my,r=Math.hypot(dx,dy);if(r<110)s.d[j]+=(dx<0?-1:1)*(110-r)*.075;s.d[j]*=.94;x+=s.d[j];j?c.lineTo(x,y):c.moveTo(x,y)}
-   const m=s.t,R=i=>est.a[i]+(est.b[i]-est.a[i])*m|0;c.strokeStyle='rgb('+R(0)+','+R(1)+','+R(2)+')';c.lineWidth=s.w;c.stroke()}
-  if(vis&&!calmo)requestAnimationFrame(q)}
- tam();addEventListener('resize',()=>{tam();calmo&&q(0)});cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.parentElement.addEventListener('pointerleave',()=>mx=-999);
- new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(q)}vis=v}).observe(cv);requestAnimationFrame(q);
- return(cor,forma)=>{alvo={a:COR[cor][0],b:COR[cor][1],amp:FOR[forma][0],fr:FOR[forma][1]};if(calmo){Object.assign(est,{a:[...alvo.a],b:[...alvo.b],amp:alvo.amp,fr:alvo.fr});q(0)}}}
-const cel=innerWidth<860;fios($('#f1'),{cor:'Castanho',forma:'Ondulado',x:-.03,larg:1.06,alt:cel?.84:.93,abre:.03});const muda=fios($('#f2'),{cor:'Castanho',forma:'Ondulado',x:.14,larg:.72,alt:.92,abre:.12});addEventListener('escolha',e=>muda(e.detail.cor[0],e.detail.forma[0]));
-monta();</script></body></html>
+<section class="fio"><p class="faixa">Prévia para apresentação. Ainda não é o site oficial.</p><img src="/kairos-salao/fios.webp" srcset="/kairos-salao/fios-m.webp 900w, /kairos-salao/fios.webp 2000w" sizes="100vw" width="2000" height="1335" alt="" aria-hidden="true"><h1 aria-label="Kairós Salão de Beleza">Kairós</h1><figure data-pinta data-mascara="/kairos-salao/fios-k.webp" data-medio=".34" data-gama=".95" data-foco="53 12" data-foco-cel="54 40"><img src="/kairos-salao/fios.webp" srcset="/kairos-salao/fios-m.webp 900w, /kairos-salao/fios.webp 2000w" sizes="100vw" width="2000" height="1335" alt="Mulher de costas com cabelo longo. Imagem ilustrativa." fetchpriority="high"></figure>
+<div class="cores" role="group" aria-label="Mudar a cor do cabelo na foto"><button type="button" data-c="Preto"><i style="background:#16110F"></i>Preto</button><button type="button" data-c="Castanho"><i style="background:#6E3F22"></i>Castanho</button><button type="button" data-c="Ruivo"><i style="background:#A63A1C"></i>Ruivo</button><button type="button" data-c="Loiro"><i style="background:#D9AE68"></i>Loiro</button></div>
+<div class="pe"><p>Em grego, kairós é o momento certo. Reserve o seu.</p><a class="bt" href="#pedido">Reservar meu momento</a></div></section>
+<section class="pista tempo" style="--tela:2.8"><div class="preso"><p class="k t1">Tem hora para tudo.</p><figure><img src="/kairos-salao/tempo.webp" srcset="/kairos-salao/tempo-m.webp 900w, /kairos-salao/tempo.webp 1500w" sizes="70vh" width="1500" height="2153" alt="Ampulheta de vidro com areia. Imagem ilustrativa." loading="lazy"></figure><p class="k t2">Esta é a sua.</p></div></section>
+<section class="agua"><figure data-relevo data-prof="/kairos-salao/agua-p.webp" data-rola="passa" data-avanca=".6" data-centro="52 55"><img src="/kairos-salao/agua.webp" srcset="/kairos-salao/agua-m.webp 900w, /kairos-salao/agua.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Cabelo sendo lavado no lavatório. Imagem ilustrativa." loading="lazy"></figure><h2>Feche os olhos.</h2></section>
+<section class="reserva" id="pedido"><figure data-pinta data-mascara="/kairos-salao/fios-k.webp" data-medio=".34" data-gama=".95" data-foco="53 78"><img src="/kairos-salao/fios.webp" srcset="/kairos-salao/fios-m.webp 900w, /kairos-salao/fios.webp 2000w" sizes="100vw" width="2000" height="1335" alt="Cabelo na cor escolhida. Imagem ilustrativa." loading="lazy"></figure>
+<form data-pedido data-zap="5568999407827" data-abre="Olá! Quero reservar um horário:"><h2>Como você quer sair daqui?</h2><p class="p">Mude a cor dos fios para mostrar a ideia ao salão. Depois escolha o dia.</p><fieldset data-id="cor" data-nome="Cor" class="g-cor"><legend>Cor</legend><div class="ops"><label class="op"><input type="radio" name="cor" value="Preto"><span><i style="background:#16110F"></i>Preto</span></label><label class="op"><input type="radio" name="cor" value="Castanho" checked><span><i style="background:#6E3F22"></i>Castanho</span></label><label class="op"><input type="radio" name="cor" value="Ruivo"><span><i style="background:#A63A1C"></i>Ruivo</span></label><label class="op"><input type="radio" name="cor" value="Loiro"><span><i style="background:#D9AE68"></i>Loiro</span></label></div></fieldset>
+<fieldset data-id="forma" data-nome="Forma" class="g-forma"><legend>Forma</legend><div class="ops"><label class="op"><input type="radio" name="forma" value="Liso"><span>Liso</span></label><label class="op"><input type="radio" name="forma" value="Ondulado" checked><span>Ondulado</span></label><label class="op"><input type="radio" name="forma" value="Cacheado"><span>Cacheado</span></label></div></fieldset>
+<fieldset data-id="serv" data-nome="Serviço" class="g-serv"><legend>Serviço</legend><div class="ops"><label class="op"><input type="checkbox" name="serv" value="Corte"><span>Corte</span></label><label class="op"><input type="checkbox" name="serv" value="Coloração" checked><span>Coloração</span></label><label class="op"><input type="checkbox" name="serv" value="Hidratação"><span>Hidratação</span></label><label class="op"><input type="checkbox" name="serv" value="Penteado"><span>Penteado</span></label><label class="op"><input type="checkbox" name="serv" value="Unhas"><span>Unhas</span></label></div></fieldset>
+<fieldset data-id="dia" data-nome="Dia" class="g-dia"><legend>Dia</legend><div class="ops dias" data-dias="dia"></div></fieldset><div class="env"><p data-frase="Comece pela cor." aria-live="polite"></p><a class="bt" data-envia href="#" target="_blank" rel="noopener">Reservar pelo WhatsApp</a><p class="ex">Serviços de exemplo. A lista e os preços do Kairós entram no lugar. Foto ilustrativa: a cor real depende do seu cabelo.</p></div></form></section>
+<section class="fim"><h2>Av. Sete de Setembro, 420</h2><div class="l"><p>Nova Esperança, Rio Branco, AC<br>(68) 99940-7827</p><a class="bt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kair%C3%B3s%20Sal%C3%A3o%20de%20Beleza%2C%20Av.%20Sete%20de%20Setembro%2C%20420%2C%20Nova%20Esperan%C3%A7a%2C%20Rio%20Branco%2C%20AC" target="_blank" rel="noopener">Como chegar</a></div></section>
+</main><footer class="rod">Nota 5,0 no Google em dezembro de 2026. Fotos ilustrativas, não são do salão.</footer>
+<script src="/_motor/gsap.min.js" defer></script><script src="/_motor/ScrollTrigger.min.js" defer></script><script src="/_motor/lenis.min.js" defer></script><script src="/_motor/relevo.js" defer></script><script src="/_motor/tinta.js" defer></script><script src="/_motor/pedido.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fm=$('[data-pedido]');
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});if(!calmo&&window.Lenis&&matchMedia('(pointer:fine)').matches){const l=new Lenis({anchors:true});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}}
+const T={Preto:'#1d1614',Castanho:'',Ruivo:'#a33d1a',Loiro:'#d8ab68'},fig=$$('[data-pinta]'),bs=$$('.cores button');let ant;
+fm.addEventListener('pedido',({detail:{valores:v}})=>{const c=v.cor.itens[0];if(!c||c===ant)return;const ini=ant===undefined;ant=c;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));if(!ini||T[c])fig.forEach(f=>f.pinta&&f.pinta(T[c],{x:.52,y:.25}))});
+bs.forEach(b=>b.onclick=()=>{const i=$$('input[name=cor]',fm).find(i=>i.value===b.dataset.c);i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))});
+if(calmo||!window.gsap)return;
+gsap.from('.fio h1',{yPercent:55,duration:1.5,ease:'power3.out'});gsap.to('.fio h1',{yPercent:45,ease:'none',scrollTrigger:{trigger:'.fio',start:'top top',end:'bottom top',scrub:true}});
+let mexeu=false;bs.forEach(b=>b.addEventListener('pointerdown',()=>mexeu=true));const demo=['Ruivo','Loiro','Castanho'];demo.forEach((c,i)=>setTimeout(()=>{if(!mexeu&&scrollY<innerHeight*.5)bs.find(b=>b.dataset.c===c).onclick()},2200+i*2300));fm.addEventListener('pointerdown',()=>mexeu=true);
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.tempo',start:'top top',end:'bottom bottom',scrub:.6}}).fromTo('.tempo figure',{rotation:0},{rotation:180,duration:.7,ease:'power1.inOut'},.12).to('.t1',{opacity:0,y:-60,duration:.2},.3).from('.t2',{opacity:0,y:80,duration:.25},.55).to({},{duration:.1});
+gsap.from('.agua h2',{yPercent:80,ease:'none',scrollTrigger:{trigger:'.agua',start:'top 60%',end:'bottom bottom',scrub:.5}});
+pedidoAgora();addEventListener('load',()=>window.ScrollTrigger&&ScrollTrigger.refresh())});
+</script></body></html>
