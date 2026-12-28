@@ -9,3 +9,4 @@ Prévias de sites para empresas locais. Cada empresa tem a sua página em `https
 - Repositório público: nunca coloque lista de contatos, valores negociados, senhas ou chaves.
 - `admin/`: painel com login. A lista de links fica cifrada dentro da página (PBKDF2 + AES-GCM); e-mail e senha não ficam no repositório. O login protege a lista, não as prévias: quem tem o link abre.
 - `LICENCAS.md`: origem de cada foto, letra e modelo 3D. Foto nova entra aqui no mesmo commit.
+- Gestão: `pizzaria-area-59`, `osaka-hamburgueria`, `salao-mary-fashion` e `kairos-salao` têm pedidos ou agenda de verdade e painel em `/<slug>/gestao`. Leia `_banco/README.md` antes de mexer nessas páginas, em `_motor/loja.*` ou em `_motor/gestao.*`.
